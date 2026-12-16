@@ -21,6 +21,7 @@ Storyboard format
     "title": "My reel",
     "audio": "voice.mp3",                     # optional whole-reel track
     "tts": "zh-CN",                           # optional: gTTS-narrate scenes that have no voice file
+    "voice_speed": 1.5,                       # optional: narration speed, 0.5 to 2.0 (default 1.0)
     "font": "/usr/share/fonts/truetype/wqy/wqy-zenhei.ttc",   # optional
     "scenes": [
       {"tag": "01 · 打開", "headline": "打開 Claude",
@@ -250,6 +251,9 @@ def build(storyboard_path, out_path, workdir):
     font_path = spec.get("font", DEFAULT_FONT)
     title = spec.get("title", "reel")
     tts_lang = spec.get("tts")  # e.g. "zh-CN": narrate every scene without a voice file
+    voice_speed = float(spec.get("voice_speed", 1.0))  # e.g. 1.5 speeds all narration up
+    if not 0.5 <= voice_speed <= 2.0:
+        sys.exit("voice_speed must be between 0.5 and 2.0")
     base = Path(storyboard_path).resolve().parent
 
     def resolve(p):
@@ -275,6 +279,12 @@ def build(storyboard_path, out_path, workdir):
             speak = scene.get("subtitle", scene.get("body"))
         if not voice and speak:
             voice = synthesize(speak, tts_lang or "zh-CN", str(work / f"tts_{i:02d}.mp3"))
+        if voice and voice_speed != 1.0:
+            sped = work / f"voice_fast_{i:02d}.wav"
+            run(["ffmpeg", "-y", "-loglevel", "error", "-i", voice,
+                 "-filter:a", f"atempo={voice_speed}",
+                 "-ar", str(SAMPLE_RATE), "-ac", "2", str(sped)])
+            voice = str(sped)
 
         dur = float(scene.get("duration", 3.0))
         if voice:
