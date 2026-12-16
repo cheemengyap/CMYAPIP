@@ -20,6 +20,7 @@ Storyboard format
   {
     "title": "My reel",
     "audio": "voice.mp3",                     # optional whole-reel track
+    "tts": "zh-CN",                           # optional: gTTS-narrate scenes that have no voice file
     "font": "/usr/share/fonts/truetype/wqy/wqy-zenhei.ttc",   # optional
     "scenes": [
       {"tag": "01 · 打開", "headline": "打開 Claude",
@@ -231,6 +232,16 @@ def make_voice_segment(voice_path, duration, out_wav):
     run(cmd)
 
 
+def synthesize(text, lang, out_mp3):
+    """Generate speech with gTTS (needs translate.google.com access)."""
+    try:
+        from gtts import gTTS
+    except ImportError:
+        sys.exit("text-to-speech needs gTTS: pip install gTTS")
+    gTTS(text, lang=lang).save(out_mp3)
+    return out_mp3
+
+
 def build(storyboard_path, out_path, workdir):
     spec = json.loads(Path(storyboard_path).read_text(encoding="utf-8"))
     scenes = spec["scenes"]
@@ -238,6 +249,7 @@ def build(storyboard_path, out_path, workdir):
         sys.exit("storyboard has no scenes")
     font_path = spec.get("font", DEFAULT_FONT)
     title = spec.get("title", "reel")
+    tts_lang = spec.get("tts")  # e.g. "zh-CN": narrate every scene without a voice file
     base = Path(storyboard_path).resolve().parent
 
     def resolve(p):
@@ -253,17 +265,34 @@ def build(storyboard_path, out_path, workdir):
 
     clips, segments = [], []
     durations = []
+    voiced_count = 0
     for i, scene in enumerate(scenes):
-        dur = float(scene.get("duration", 3.0))
-        durations.append(dur)
         scene = dict(scene)
         scene["screenshot"] = resolve(scene.get("screenshot"))
+        voice = resolve(scene.get("voice"))
+        speak = scene.get("speak")
+        if not voice and tts_lang and not speak and scene.get("subtitle", scene.get("body")):
+            speak = scene.get("subtitle", scene.get("body"))
+        if not voice and speak:
+            voice = synthesize(speak, tts_lang or "zh-CN", str(work / f"tts_{i:02d}.mp3"))
+
+        dur = float(scene.get("duration", 3.0))
+        if voice:
+            # Never cut narration short: stretch the scene to fit it plus a pause.
+            spoken = float(subprocess.run(
+                ["ffprobe", "-v", "error", "-show_entries", "format=duration",
+                 "-of", "csv=p=0", voice],
+                capture_output=True, text=True, check=True).stdout.strip())
+            dur = max(dur, spoken + 0.4)
+        durations.append(dur)
+        voiced_count += bool(voice)
+
         png = work / f"card_{i:02d}.png"
         mp4 = work / f"clip_{i:02d}.mp4"
         wav = work / f"voice_{i:02d}.wav"
         render_card(scene, i, len(scenes), font_path, png, title)
         make_clip(str(png), dur, str(mp4))
-        make_voice_segment(resolve(scene.get("voice")), dur, str(wav))
+        make_voice_segment(voice, dur, str(wav))
         clips.append(mp4)
         segments.append(wav)
 
@@ -288,9 +317,8 @@ def build(storyboard_path, out_path, workdir):
          "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-shortest", out_path])
 
     total = sum(durations)
-    voiced = sum(1 for s in scenes if s.get("voice"))
     print(f"wrote {out_path} ({len(scenes)} scenes, {total:.1f}s, {W}x{H}, "
-          f"{voiced} voiced scene(s))")
+          f"{voiced_count} voiced scene(s))")
 
 
 def main():
