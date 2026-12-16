@@ -1,0 +1,42 @@
+{
+  "title": "用 Claude 做短影片",
+  "scenes": [
+    {
+      "tag": "01 · 打開",
+      "headline": "打開 Claude",
+      "body": "打開桌面版 Claude，進入 Code 模式",
+      "duration": 3.0
+    },
+    {
+      "tag": "02 · 貼指令",
+      "headline": "貼上指令",
+      "body": "把你的製作指令貼進對話框",
+      "duration": 3.0
+    },
+    {
+      "tag": "03 · 選風格",
+      "headline": "選一個風格",
+      "body": "從風格清單挑一款你喜歡的版式",
+      "duration": 3.5
+    },
+    {
+      "tag": "04 · 講主題",
+      "headline": "給它主題",
+      "body": "告訴 Claude 這支影片要講什麼、台詞怎麼寫",
+      "duration": 3.5
+    },
+    {
+      "tag": "05 · 自己檢查",
+      "headline": "逐段檢查",
+      "body": "預覽每一幕，確認字幕和配音沒有問題",
+      "duration": 3.5
+    },
+    {
+      "tag": "完成",
+      "headline": "留言 APP",
+      "body": "需要指令的朋友，留言「APP」",
+      "duration": 3.0
+    }
+  ],
+  "tts": "zh-CN"
+}
