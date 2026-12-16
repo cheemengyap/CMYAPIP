@@ -24,6 +24,7 @@ Storyboard format
     "audio": "voice.mp3",                     # optional whole-reel track
     "tts": "zh-CN",                           # optional: gTTS-narrate scenes without a voice file
     "voice_speed": 1.5,                       # optional: narration speed, 0.5 to 2.0
+    "voice_pitch": -4,                        # optional: semitones, -8 to 8 (negative = deeper)
     "font": "/usr/share/fonts/truetype/wqy/wqy-zenhei.ttc",   # optional
     "scenes": [
       {"tag": "01 · 打開", "headline": "打開 Claude",
@@ -359,6 +360,9 @@ def build(storyboard_path, out_path, workdir):
     voice_speed = float(spec.get("voice_speed", 1.0))
     if not 0.5 <= voice_speed <= 2.0:
         sys.exit("voice_speed must be between 0.5 and 2.0")
+    voice_pitch = float(spec.get("voice_pitch", 0))  # semitones; negative = deeper
+    if not -8 <= voice_pitch <= 8:
+        sys.exit("voice_pitch must be between -8 and 8 semitones")
     base = Path(storyboard_path).resolve().parent
 
     def resolve(p):
@@ -383,10 +387,25 @@ def build(storyboard_path, out_path, workdir):
             speak = scene.get("subtitle", scene.get("body"))
         if not voice and speak:
             voice = synthesize(speak, tts_lang or "zh-CN", str(work / f"tts_{i:02d}.mp3"))
-        if voice and voice_speed != 1.0:
+        if voice and (voice_speed != 1.0 or voice_pitch != 0):
+            # Pitch first (resample trick), then tempo back to voice_speed.
+            factor = 2 ** (voice_pitch / 12)          # e.g. -4 semitones -> 0.79
+            tempo = voice_speed / factor
+            # Resample first: asetrate must know the true input rate (gTTS is 24 kHz).
+            filters = [f"aresample={SAMPLE_RATE}"]
+            if voice_pitch != 0:
+                filters.append(f"asetrate={SAMPLE_RATE}*{factor:.6f}")
+                filters.append(f"aresample={SAMPLE_RATE}")
+            while tempo > 2.0:
+                filters.append("atempo=2.0")
+                tempo /= 2.0
+            while tempo < 0.5:
+                filters.append("atempo=0.5")
+                tempo /= 0.5
+            filters.append(f"atempo={tempo:.6f}")
             sped = work / f"voice_fast_{i:02d}.wav"
             run(["ffmpeg", "-y", "-loglevel", "error", "-i", voice,
-                 "-filter:a", f"atempo={voice_speed}",
+                 "-filter:a", ",".join(filters),
                  "-ar", str(SAMPLE_RATE), "-ac", "2", str(sped)])
             voice = str(sped)
 

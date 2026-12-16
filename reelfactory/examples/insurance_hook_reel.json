@@ -2,6 +2,7 @@
   "title": "保单受益人",
   "tts": "zh-CN",
   "voice_speed": 1.5,
+  "voice_pitch": -4,
   "scenes": [
     {"tag": "01 · 钩子", "headline": "你走了，家人还有钱用吗？", "body": "走遗嘱认证的那段时间，家里的钱从哪里来？", "duration": 2.5},
     {"tag": "02 · 问题", "headline": "账户可能被冻结", "body": "离世后，银行账户可能要等文件办妥才能动用。", "duration": 2.5},
