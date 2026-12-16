@@ -1,16 +1,18 @@
 #!/usr/bin/env python3
-"""reelfactory: build a vertical (1080x1920) short video from a JSON storyboard.
+"""reelfactory: build a vertical (1080x1920) animated short video from a JSON storyboard.
 
 Pipeline
-  1. Read storyboard JSON (title, scenes, optional audio).
-  2. Render each scene as a 1080x1920 PNG card with Pillow:
-       - default layout: step tag, large headline, body, subtitle band
-       - phone layout (scene has "screenshot"): a phone frame holding the
-         screenshot, with headline and subtitle below it
-  3. Turn each card into a clip with ffmpeg (fade in/out, exact duration).
-  4. Build one audio track: each scene's "voice" file (padded or trimmed to
-     the scene length) or silence, then concatenate with the clips.
-     A top-level "audio" file replaces the per-scene track.
+  1. Read storyboard JSON (title, scenes, narration settings).
+  2. Render each scene frame by frame with Pillow:
+       - moving grid, drifting particles and scanlines (tech background)
+       - content that slides in and fades (step tag types itself)
+       - pulsing HUD corner brackets, subtitle band that slides up
+       - progress bar that fills during the scene
+     Phone layout (scene has "screenshot") puts the image in a phone frame.
+  3. Pipe frames into ffmpeg to get an H.264 clip per scene.
+  4. Build one audio track: per-scene narration (recorded "voice" file, or
+     gTTS "speak"/"tts"), sped up with "voice_speed", padded or trimmed to the
+     scene length. Scenes are stretched so narration is never cut off.
   5. Concatenate clips and export an H.264/AAC MP4.
 
 Usage
@@ -20,13 +22,14 @@ Storyboard format
   {
     "title": "My reel",
     "audio": "voice.mp3",                     # optional whole-reel track
-    "tts": "zh-CN",                           # optional: gTTS-narrate scenes that have no voice file
-    "voice_speed": 1.5,                       # optional: narration speed, 0.5 to 2.0 (default 1.0)
+    "tts": "zh-CN",                           # optional: gTTS-narrate scenes without a voice file
+    "voice_speed": 1.5,                       # optional: narration speed, 0.5 to 2.0
     "font": "/usr/share/fonts/truetype/wqy/wqy-zenhei.ttc",   # optional
     "scenes": [
       {"tag": "01 · 打開", "headline": "打開 Claude",
        "body": "下載桌面版並登入", "duration": 3.0,
-       "voice": "voice/01.wav",                 # optional per-scene voiceover
+       "voice": "voice/01.wav",                 # optional recorded narration
+       "speak": "text to narrate",              # optional, overrides subtitle for gTTS
        "screenshot": "shots/01.png",            # optional phone layout
        "subtitle": "字幕文字"}                   # optional, defaults to body
     ]
@@ -34,24 +37,28 @@ Storyboard format
 """
 import argparse
 import json
+import math
 import os
+import random
 import shutil
 import subprocess
 import sys
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont
 
 W, H = 1080, 1920
-BG = (26, 26, 26)          # deep charcoal
-PANEL = (45, 45, 45)
-ACCENT = (200, 255, 80)    # neon green accent
+BG = (10, 12, 14)            # near-black
+PANEL = (28, 30, 32)
+ACCENT = (200, 255, 80)      # neon green
 WHITE = (245, 245, 245)
-MUTED = (170, 170, 170)
+MUTED = (165, 170, 160)
+GRID = (200, 255, 80)
 PHONE_BODY = (12, 12, 12)
 DEFAULT_FONT = "/usr/share/fonts/truetype/wqy/wqy-zenhei.ttc"
 FPS = 30
 SAMPLE_RATE = 48000
+MARGIN = 90
 
 
 def load_font(path, size):
@@ -79,24 +86,27 @@ def wrap_text(draw, text, font, max_width):
     return lines
 
 
-def draw_subtitle_band(d, scene, font_path, max_w, band_top):
-    f_body = load_font(font_path, 56)
-    d.rectangle([0, band_top, W, band_top + 200], fill=(0, 0, 0))
-    sub = scene.get("subtitle", scene.get("body", ""))
-    sy = band_top + 40
-    for line in wrap_text(d, sub, f_body, max_w)[:2]:
-        lw = d.textlength(line, font=f_body)
-        d.text(((W - lw) / 2, sy), line, font=f_body, fill=WHITE)
-        sy += 80
+def ease_out(x):
+    x = max(0.0, min(1.0, x))
+    return 1 - (1 - x) ** 3
 
 
-def draw_progress(d, index, total, margin):
-    bar_y = H - 90
-    d.rectangle([margin, bar_y, W - margin, bar_y + 8], fill=PANEL)
-    frac = (index + 1) / total
-    d.rectangle([margin, bar_y, margin + (W - 2 * margin) * frac, bar_y + 8],
-                fill=ACCENT)
+def scale_alpha(layer, k):
+    """Multiply an RGBA layer's alpha by k (0..1)."""
+    k = max(0.0, min(1.0, k))
+    lut = [int(v * k) for v in range(256)]
+    r, g, b, a = layer.split()
+    return Image.merge("RGBA", (r, g, b, a.point(lut)))
 
+
+def shifted(layer, dy):
+    """Move a full-frame RGBA layer vertically by dy pixels."""
+    out = Image.new("RGBA", layer.size, (0, 0, 0, 0))
+    out.paste(layer, (0, int(round(dy))))
+    return out
+
+
+# ---------- static layers, drawn once per scene ----------
 
 def draw_phone(img, screenshot_path, box):
     """Draw a rounded phone frame in `box` and fit the screenshot inside it."""
@@ -118,106 +128,201 @@ def draw_phone(img, screenshot_path, box):
             (0, 0, shot.width - 1, shot.height - 1), radius=36, fill=255)
         img.paste(shot, (ox, oy), mask)
     else:
-        # Placeholder screen so the layout is still visible without a shot.
         f = load_font(DEFAULT_FONT, 48)
         msg = "screenshot"
-        tw = ImageDraw.Draw(img).textlength(msg, font=f)
-        ImageDraw.Draw(img).text((sx0 + (screen_w - tw) / 2,
-                                  sy0 + screen_h / 2 - 24),
-                                 msg, font=f, fill=MUTED)
+        tw = d.textlength(msg, font=f)
+        d.text((sx0 + (screen_w - tw) / 2, sy0 + screen_h / 2 - 24),
+               msg, font=f, fill=MUTED)
 
 
-def render_card_phone(scene, index, total, font_path, out_png, title):
-    img = Image.new("RGB", (W, H), BG)
-    d = ImageDraw.Draw(img)
+def build_content(scene, index, total, font_path, title):
+    """Return (main_layer, band_layer, tag_pos, tag_font) as RGBA layers.
+
+    main_layer holds the top bar, panel, headline and body (animated as one).
+    band_layer holds the subtitle band (animated separately).
+    The step tag is drawn per frame so it can type out.
+    """
+    main = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    band = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    md = ImageDraw.Draw(main)
     f_small = load_font(font_path, 36)
-    f_tag = load_font(font_path, 44)
-    f_head = load_font(font_path, 96)
-    f_body = load_font(font_path, 52)
-    margin = 90
-    max_w = W - 2 * margin
-
-    d.text((margin, 110), title, font=f_small, fill=MUTED)
-    counter = f"{index + 1:02d} / {total:02d}"
-    cw = d.textlength(counter, font=f_small)
-    d.text((W - margin - cw, 110), counter, font=f_small, fill=MUTED)
-
-    tag = scene.get("tag", "")
-    if tag:
-        d.text((margin, 230), tag, font=f_tag, fill=ACCENT)
-
-    draw_phone(img, scene.get("screenshot"), (270, 310, 810, 1230))
-
-    d = ImageDraw.Draw(img)
-    y = 1270
-    for line in wrap_text(d, scene.get("headline", ""), f_head, max_w)[:1]:
-        d.text((margin, y), line, font=f_head, fill=WHITE)
-        y += 110
-    body = scene.get("body", "")
-    if body and body != scene.get("subtitle", body):
-        for line in wrap_text(d, body, f_body, max_w)[:1]:
-            d.text((margin, y + 10), line, font=f_body, fill=MUTED)
-
-    draw_subtitle_band(d, scene, font_path, max_w, H - 360)
-    draw_progress(d, index, total, margin)
-    img.save(out_png)
-
-
-def render_card(scene, index, total, font_path, out_png, title):
-    if scene.get("screenshot"):
-        return render_card_phone(scene, index, total, font_path, out_png, title)
-
-    img = Image.new("RGB", (W, H), BG)
-    d = ImageDraw.Draw(img)
-    f_tag = load_font(font_path, 44)
     f_head = load_font(font_path, 120)
     f_body = load_font(font_path, 56)
-    f_small = load_font(font_path, 36)
-    margin = 90
-    max_w = W - 2 * margin
+    f_tag = load_font(font_path, 44)
+    max_w = W - 2 * MARGIN
 
-    d.text((margin, 110), title, font=f_small, fill=MUTED)
+    md.text((MARGIN, 110), title, font=f_small, fill=MUTED)
     counter = f"{index + 1:02d} / {total:02d}"
-    cw = d.textlength(counter, font=f_small)
-    d.text((W - margin - cw, 110), counter, font=f_small, fill=MUTED)
+    cw = md.textlength(counter, font=f_small)
+    md.text((W - MARGIN - cw, 110), counter, font=f_small, fill=MUTED)
 
-    top = 560
-    d.rounded_rectangle([margin - 30, top - 60, W - margin + 30, top + 900],
-                        radius=36, fill=PANEL)
-    d.rectangle([margin - 30, top - 60, margin - 14, top + 900], fill=ACCENT)
+    if scene.get("screenshot"):
+        # Phone layout: tag above the phone, headline and body below it.
+        tag_pos = (MARGIN, 230)
+        draw_phone(main, scene.get("screenshot"), (270, 310, 810, 1230))
+        md = ImageDraw.Draw(main)
+        f_head = load_font(font_path, 96)
+        y = 1270
+        for line in wrap_text(md, scene.get("headline", ""), f_head, max_w)[:1]:
+            md.text((MARGIN, y), line, font=f_head, fill=WHITE)
+            y += 110
+        body = scene.get("body", "")
+        if body and body != scene.get("subtitle", body):
+            for line in wrap_text(md, body, f_body, max_w)[:1]:
+                md.text((MARGIN, y + 10), line, font=f_body, fill=MUTED)
+    else:
+        top = 560
+        md.rounded_rectangle([MARGIN - 30, top - 60, W - MARGIN + 30, top + 900],
+                             radius=36, fill=PANEL + (235,))
+        md.rectangle([MARGIN - 30, top - 60, MARGIN - 14, top + 900], fill=ACCENT)
+        tag_pos = (MARGIN, top)
+        y = top + 90
+        for line in wrap_text(md, scene.get("headline", ""), f_head, max_w):
+            md.text((MARGIN, y), line, font=f_head, fill=WHITE)
+            y += 140
+        y += 40
+        for line in wrap_text(md, scene.get("body", ""), f_body, max_w):
+            md.text((MARGIN, y), line, font=f_body, fill=MUTED)
+            y += 80
 
+    # Subtitle band (animated separately)
+    bd = ImageDraw.Draw(band)
+    band_top = H - 360
+    bd.rectangle([0, band_top, W, band_top + 200], fill=(0, 0, 0, 225))
+    sub = scene.get("subtitle", scene.get("body", ""))
+    sy = band_top + 40
+    for line in wrap_text(bd, sub, f_body, max_w)[:2]:
+        lw = bd.textlength(line, font=f_body)
+        bd.text(((W - lw) / 2, sy), line, font=f_body, fill=WHITE)
+        sy += 80
+    return main, band, tag_pos, f_tag
+
+
+def build_background_seed(seed):
+    rnd = random.Random(seed)
+    particles = []
+    for _ in range(60):
+        particles.append([rnd.uniform(0, W), rnd.uniform(0, H),
+                          rnd.uniform(1.5, 4.0), rnd.uniform(0.4, 1.0)])
+    return particles
+
+
+def scanline_overlay():
+    layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(layer)
+    for y in range(0, H, 4):
+        d.line([(0, y), (W, y)], fill=(0, 0, 0, 60))
+    return layer
+
+
+# ---------- per-frame drawing ----------
+
+def draw_background(t, particles, scanlines):
+    bg = Image.new("RGBA", (W, H), BG + (255,))
+    d = ImageDraw.Draw(bg)
+    step = 80
+    offset = int(t * 40) % step
+    for x in range(0, W + step, step):
+        d.line([(x, 0), (x, H)], fill=GRID + (14,), width=1)
+    for y in range(-step + offset, H + step, step):
+        d.line([(0, y), (W, y)], fill=GRID + (14,), width=1)
+    overlay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    od = ImageDraw.Draw(overlay)
+    for p in particles:
+        px = p[0]
+        py = (p[1] - t * 60 * p[3]) % H
+        r = p[2]
+        alpha = int(110 + 90 * math.sin(t * 2 + p[0]))
+        od.ellipse([px - r, py - r, px + r, py + r], fill=ACCENT + (alpha,))
+    bg = Image.alpha_composite(bg, overlay)
+    return Image.alpha_composite(bg, scanlines)
+
+
+def draw_hud(t, dur):
+    layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(layer)
+    pulse = 0.55 + 0.45 * math.sin(t * 3.2)
+    alpha = int(70 + 150 * pulse)
+    inset, arm = 40, 70
+    corners = [
+        (inset, inset, 1, 1), (W - inset, inset, -1, 1),
+        (inset, H - inset, 1, -1), (W - inset, H - inset, -1, -1),
+    ]
+    for x, y, sx, sy in corners:
+        d.line([(x, y), (x + sx * arm, y)], fill=ACCENT + (alpha,), width=5)
+        d.line([(x, y), (x, y + sy * arm)], fill=ACCENT + (alpha,), width=5)
+    return layer
+
+
+def draw_progress(t, dur, index, total):
+    layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(layer)
+    bar_y = H - 90
+    d.rectangle([MARGIN, bar_y, W - MARGIN, bar_y + 8], fill=PANEL + (255,))
+    frac_before = index / total
+    frac_now = (index + min(1.0, t / dur)) / total
+    x1 = MARGIN + (W - 2 * MARGIN) * frac_now
+    x0 = MARGIN + (W - 2 * MARGIN) * frac_before
+    d.rectangle([x0, bar_y, x1, bar_y + 8], fill=ACCENT + (255,))
+    return layer
+
+
+def draw_tag(t, tag, pos, font):
+    layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    if not tag:
+        return layer
+    d = ImageDraw.Draw(layer)
+    n = int(len(tag) * min(1.0, t / 0.6))
+    shown = tag[:n]
+    d.text(pos, shown, font=font, fill=ACCENT + (255,))
+    if n < len(tag) or int(t * 2) % 2 == 0:
+        cx = pos[0] + d.textlength(shown, font=font) + 6
+        d.rectangle([cx, pos[1] + 4, cx + 14, pos[1] + 44], fill=ACCENT + (255,))
+    return layer
+
+
+def render_clip(scene, index, total, font_path, title, dur, out_mp4, seed):
+    main, band, tag_pos, f_tag = build_content(scene, index, total, font_path, title)
     tag = scene.get("tag", "")
-    if tag:
-        d.text((margin, top), tag, font=f_tag, fill=ACCENT)
+    particles = build_background_seed(seed)
+    scanlines = scanline_overlay()
+    n_frames = max(1, int(round(dur * FPS)))
+    fade_out = min(0.35, dur / 3)
 
-    y = top + 90
-    for line in wrap_text(d, scene.get("headline", ""), f_head, max_w):
-        d.text((margin, y), line, font=f_head, fill=WHITE)
-        y += 140
-
-    y += 40
-    for line in wrap_text(d, scene.get("body", ""), f_body, max_w):
-        d.text((margin, y), line, font=f_body, fill=MUTED)
-        y += 80
-
-    draw_subtitle_band(d, scene, font_path, max_w, H - 360)
-    draw_progress(d, index, total, margin)
-    img.save(out_png)
+    cmd = ["ffmpeg", "-y", "-loglevel", "error",
+           "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS),
+           "-i", "-", "-c:v", "libx264", "-preset", "medium", "-crf", "18",
+           "-pix_fmt", "yuv420p", out_mp4]
+    proc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
+    try:
+        for f in range(n_frames):
+            t = f / FPS
+            frame = draw_background(t, particles, scanlines)
+            # Main content slides up and fades in over 0.5 s
+            k = ease_out(t / 0.5)
+            frame = Image.alpha_composite(frame, scale_alpha(shifted(main, (1 - k) * 70), k))
+            # Subtitle band slides up after 0.25 s
+            kb = ease_out((t - 0.25) / 0.4)
+            frame = Image.alpha_composite(frame, scale_alpha(shifted(band, (1 - kb) * 220), kb))
+            frame = Image.alpha_composite(frame, draw_tag(t, tag, tag_pos, f_tag))
+            frame = Image.alpha_composite(frame, draw_hud(t, dur))
+            frame = Image.alpha_composite(frame, draw_progress(t, dur, index, total))
+            remaining = dur - t
+            if remaining < fade_out:
+                frame = ImageEnhance.Brightness(frame.convert("RGB")).enhance(
+                    max(0.0, remaining / fade_out)).convert("RGBA")
+            proc.stdin.write(frame.convert("RGB").tobytes())
+    finally:
+        proc.stdin.close()
+        rc = proc.wait()
+    if rc != 0:
+        sys.exit(f"ffmpeg failed rendering scene {index + 1}")
 
 
 def run(cmd):
     res = subprocess.run(cmd, capture_output=True, text=True)
     if res.returncode != 0:
         sys.exit(f"ffmpeg failed:\n{' '.join(cmd)}\n{res.stderr[-2000:]}")
-
-
-def make_clip(png, duration, out_mp4):
-    fade = min(0.4, duration / 4)
-    vf = (f"fade=t=in:st=0:d={fade:.3f},"
-          f"fade=t=out:st={duration - fade:.3f}:d={fade:.3f},format=yuv420p")
-    run(["ffmpeg", "-y", "-loglevel", "error", "-loop", "1", "-i", png,
-         "-t", f"{duration:.3f}", "-r", str(FPS), "-vf", vf,
-         "-c:v", "libx264", "-preset", "medium", "-crf", "18", out_mp4])
 
 
 def make_voice_segment(voice_path, duration, out_wav):
@@ -250,8 +355,8 @@ def build(storyboard_path, out_path, workdir):
         sys.exit("storyboard has no scenes")
     font_path = spec.get("font", DEFAULT_FONT)
     title = spec.get("title", "reel")
-    tts_lang = spec.get("tts")  # e.g. "zh-CN": narrate every scene without a voice file
-    voice_speed = float(spec.get("voice_speed", 1.0))  # e.g. 1.5 speeds all narration up
+    tts_lang = spec.get("tts")
+    voice_speed = float(spec.get("voice_speed", 1.0))
     if not 0.5 <= voice_speed <= 2.0:
         sys.exit("voice_speed must be between 0.5 and 2.0")
     base = Path(storyboard_path).resolve().parent
@@ -267,8 +372,7 @@ def build(storyboard_path, out_path, workdir):
         shutil.rmtree(work)
     work.mkdir(parents=True)
 
-    clips, segments = [], []
-    durations = []
+    clips, segments, durations = [], [], []
     voiced_count = 0
     for i, scene in enumerate(scenes):
         scene = dict(scene)
@@ -288,7 +392,6 @@ def build(storyboard_path, out_path, workdir):
 
         dur = float(scene.get("duration", 3.0))
         if voice:
-            # Never cut narration short: stretch the scene to fit it plus a pause.
             spoken = float(subprocess.run(
                 ["ffprobe", "-v", "error", "-show_entries", "format=duration",
                  "-of", "csv=p=0", voice],
@@ -297,11 +400,9 @@ def build(storyboard_path, out_path, workdir):
         durations.append(dur)
         voiced_count += bool(voice)
 
-        png = work / f"card_{i:02d}.png"
         mp4 = work / f"clip_{i:02d}.mp4"
         wav = work / f"voice_{i:02d}.wav"
-        render_card(scene, i, len(scenes), font_path, png, title)
-        make_clip(str(png), dur, str(mp4))
+        render_clip(scene, i, len(scenes), font_path, title, dur, str(mp4), seed=i + 1)
         make_voice_segment(voice, dur, str(wav))
         clips.append(mp4)
         segments.append(wav)
