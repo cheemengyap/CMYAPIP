@@ -2,12 +2,16 @@
 """reelfactory: build a vertical (1080x1920) short video from a JSON storyboard.
 
 Pipeline
-  1. Read storyboard JSON (title, scenes, optional voiceover audio).
+  1. Read storyboard JSON (title, scenes, optional audio).
   2. Render each scene as a 1080x1920 PNG card with Pillow:
-       - step tag (e.g. "01 · 打開"), large headline, body text as subtitle,
-         neon accent bar, progress bar showing position in the reel.
+       - default layout: step tag, large headline, body, subtitle band
+       - phone layout (scene has "screenshot"): a phone frame holding the
+         screenshot, with headline and subtitle below it
   3. Turn each card into a clip with ffmpeg (fade in/out, exact duration).
-  4. Concatenate clips, optionally mux a voiceover track, export H.264 MP4.
+  4. Build one audio track: each scene's "voice" file (padded or trimmed to
+     the scene length) or silence, then concatenate with the clips.
+     A top-level "audio" file replaces the per-scene track.
+  5. Concatenate clips and export an H.264/AAC MP4.
 
 Usage
   python3 build_reel.py storyboard.json [-o out.mp4] [--workdir DIR]
@@ -15,11 +19,14 @@ Usage
 Storyboard format
   {
     "title": "My reel",
-    "audio": "voice.mp3",            # optional, mixed in from t=0
-    "font": "/usr/share/fonts/truetype/wqy/wqy-zenhei.ttc",  # optional
+    "audio": "voice.mp3",                     # optional whole-reel track
+    "font": "/usr/share/fonts/truetype/wqy/wqy-zenhei.ttc",   # optional
     "scenes": [
-      {"tag": "01 · 桌面版", "headline": "打開 Claude",
-       "body": "下載桌面版並登入", "duration": 3.0}
+      {"tag": "01 · 打開", "headline": "打開 Claude",
+       "body": "下載桌面版並登入", "duration": 3.0,
+       "voice": "voice/01.wav",                 # optional per-scene voiceover
+       "screenshot": "shots/01.png",            # optional phone layout
+       "subtitle": "字幕文字"}                   # optional, defaults to body
     ]
   }
 """
@@ -39,8 +46,10 @@ PANEL = (45, 45, 45)
 ACCENT = (200, 255, 80)    # neon green accent
 WHITE = (245, 245, 245)
 MUTED = (170, 170, 170)
+PHONE_BODY = (12, 12, 12)
 DEFAULT_FONT = "/usr/share/fonts/truetype/wqy/wqy-zenhei.ttc"
 FPS = 30
+SAMPLE_RATE = 48000
 
 
 def load_font(path, size):
@@ -68,7 +77,94 @@ def wrap_text(draw, text, font, max_width):
     return lines
 
 
+def draw_subtitle_band(d, scene, font_path, max_w, band_top):
+    f_body = load_font(font_path, 56)
+    d.rectangle([0, band_top, W, band_top + 200], fill=(0, 0, 0))
+    sub = scene.get("subtitle", scene.get("body", ""))
+    sy = band_top + 40
+    for line in wrap_text(d, sub, f_body, max_w)[:2]:
+        lw = d.textlength(line, font=f_body)
+        d.text(((W - lw) / 2, sy), line, font=f_body, fill=WHITE)
+        sy += 80
+
+
+def draw_progress(d, index, total, margin):
+    bar_y = H - 90
+    d.rectangle([margin, bar_y, W - margin, bar_y + 8], fill=PANEL)
+    frac = (index + 1) / total
+    d.rectangle([margin, bar_y, margin + (W - 2 * margin) * frac, bar_y + 8],
+                fill=ACCENT)
+
+
+def draw_phone(img, screenshot_path, box):
+    """Draw a rounded phone frame in `box` and fit the screenshot inside it."""
+    x0, y0, x1, y1 = box
+    d = ImageDraw.Draw(img)
+    d.rounded_rectangle(box, radius=64, fill=PHONE_BODY, outline=ACCENT, width=6)
+    inset = 22
+    sx0, sy0, sx1, sy1 = x0 + inset, y0 + inset, x1 - inset, y1 - inset
+    screen_w, screen_h = sx1 - sx0, sy1 - sy0
+    d.rounded_rectangle((sx0, sy0, sx1, sy1), radius=44, fill=(18, 18, 18))
+    if screenshot_path and os.path.exists(screenshot_path):
+        shot = Image.open(screenshot_path).convert("RGB")
+        scale = min(screen_w / shot.width, screen_h / shot.height)
+        shot = shot.resize((int(shot.width * scale), int(shot.height * scale)))
+        ox = sx0 + (screen_w - shot.width) // 2
+        oy = sy0 + (screen_h - shot.height) // 2
+        mask = Image.new("L", shot.size, 0)
+        ImageDraw.Draw(mask).rounded_rectangle(
+            (0, 0, shot.width - 1, shot.height - 1), radius=36, fill=255)
+        img.paste(shot, (ox, oy), mask)
+    else:
+        # Placeholder screen so the layout is still visible without a shot.
+        f = load_font(DEFAULT_FONT, 48)
+        msg = "screenshot"
+        tw = ImageDraw.Draw(img).textlength(msg, font=f)
+        ImageDraw.Draw(img).text((sx0 + (screen_w - tw) / 2,
+                                  sy0 + screen_h / 2 - 24),
+                                 msg, font=f, fill=MUTED)
+
+
+def render_card_phone(scene, index, total, font_path, out_png, title):
+    img = Image.new("RGB", (W, H), BG)
+    d = ImageDraw.Draw(img)
+    f_small = load_font(font_path, 36)
+    f_tag = load_font(font_path, 44)
+    f_head = load_font(font_path, 96)
+    f_body = load_font(font_path, 52)
+    margin = 90
+    max_w = W - 2 * margin
+
+    d.text((margin, 110), title, font=f_small, fill=MUTED)
+    counter = f"{index + 1:02d} / {total:02d}"
+    cw = d.textlength(counter, font=f_small)
+    d.text((W - margin - cw, 110), counter, font=f_small, fill=MUTED)
+
+    tag = scene.get("tag", "")
+    if tag:
+        d.text((margin, 230), tag, font=f_tag, fill=ACCENT)
+
+    draw_phone(img, scene.get("screenshot"), (270, 310, 810, 1230))
+
+    d = ImageDraw.Draw(img)
+    y = 1270
+    for line in wrap_text(d, scene.get("headline", ""), f_head, max_w)[:1]:
+        d.text((margin, y), line, font=f_head, fill=WHITE)
+        y += 110
+    body = scene.get("body", "")
+    if body and body != scene.get("subtitle", body):
+        for line in wrap_text(d, body, f_body, max_w)[:1]:
+            d.text((margin, y + 10), line, font=f_body, fill=MUTED)
+
+    draw_subtitle_band(d, scene, font_path, max_w, H - 360)
+    draw_progress(d, index, total, margin)
+    img.save(out_png)
+
+
 def render_card(scene, index, total, font_path, out_png, title):
+    if scene.get("screenshot"):
+        return render_card_phone(scene, index, total, font_path, out_png, title)
+
     img = Image.new("RGB", (W, H), BG)
     d = ImageDraw.Draw(img)
     f_tag = load_font(font_path, 44)
@@ -78,51 +174,32 @@ def render_card(scene, index, total, font_path, out_png, title):
     margin = 90
     max_w = W - 2 * margin
 
-    # Top bar: reel title and counter
     d.text((margin, 110), title, font=f_small, fill=MUTED)
     counter = f"{index + 1:02d} / {total:02d}"
     cw = d.textlength(counter, font=f_small)
     d.text((W - margin - cw, 110), counter, font=f_small, fill=MUTED)
 
-    # Centre panel
     top = 560
     d.rounded_rectangle([margin - 30, top - 60, W - margin + 30, top + 900],
                         radius=36, fill=PANEL)
     d.rectangle([margin - 30, top - 60, margin - 14, top + 900], fill=ACCENT)
 
-    # Step tag
     tag = scene.get("tag", "")
     if tag:
         d.text((margin, top), tag, font=f_tag, fill=ACCENT)
 
-    # Headline
     y = top + 90
     for line in wrap_text(d, scene.get("headline", ""), f_head, max_w):
         d.text((margin, y), line, font=f_head, fill=WHITE)
         y += 140
 
-    # Body (subtitle-style text under the headline)
     y += 40
     for line in wrap_text(d, scene.get("body", ""), f_body, max_w):
         d.text((margin, y), line, font=f_body, fill=MUTED)
         y += 80
 
-    # Lower-third subtitle band (repeats body so captions are always visible)
-    band_top = H - 360
-    d.rectangle([0, band_top, W, band_top + 200], fill=(0, 0, 0))
-    sub = scene.get("subtitle", scene.get("body", ""))
-    sy = band_top + 40
-    for line in wrap_text(d, sub, f_body, max_w)[:2]:
-        lw = d.textlength(line, font=f_body)
-        d.text(((W - lw) / 2, sy), line, font=f_body, fill=WHITE)
-        sy += 80
-
-    # Progress bar across the bottom
-    bar_y = H - 90
-    d.rectangle([margin, bar_y, W - margin, bar_y + 8], fill=PANEL)
-    frac = (index + 1) / total
-    d.rectangle([margin, bar_y, margin + (W - 2 * margin) * frac, bar_y + 8],
-                fill=ACCENT)
+    draw_subtitle_band(d, scene, font_path, max_w, H - 360)
+    draw_progress(d, index, total, margin)
     img.save(out_png)
 
 
@@ -141,6 +218,19 @@ def make_clip(png, duration, out_mp4):
          "-c:v", "libx264", "-preset", "medium", "-crf", "18", out_mp4])
 
 
+def make_voice_segment(voice_path, duration, out_wav):
+    """Pad or trim a voice file to exactly `duration` seconds, stereo 48 kHz."""
+    if voice_path and os.path.exists(voice_path):
+        cmd = ["ffmpeg", "-y", "-loglevel", "error", "-i", voice_path,
+               "-af", "apad", "-t", f"{duration:.3f}",
+               "-ar", str(SAMPLE_RATE), "-ac", "2", out_wav]
+    else:
+        cmd = ["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi",
+               "-i", f"anullsrc=r={SAMPLE_RATE}:cl=stereo",
+               "-t", f"{duration:.3f}", out_wav]
+    run(cmd)
+
+
 def build(storyboard_path, out_path, workdir):
     spec = json.loads(Path(storyboard_path).read_text(encoding="utf-8"))
     scenes = spec["scenes"]
@@ -148,19 +238,34 @@ def build(storyboard_path, out_path, workdir):
         sys.exit("storyboard has no scenes")
     font_path = spec.get("font", DEFAULT_FONT)
     title = spec.get("title", "reel")
+    base = Path(storyboard_path).resolve().parent
+
+    def resolve(p):
+        if not p:
+            return None
+        q = Path(p)
+        return str(q if q.is_absolute() else (base / q))
 
     work = Path(workdir)
     if work.exists():
         shutil.rmtree(work)
     work.mkdir(parents=True)
 
-    clips = []
+    clips, segments = [], []
+    durations = []
     for i, scene in enumerate(scenes):
+        dur = float(scene.get("duration", 3.0))
+        durations.append(dur)
+        scene = dict(scene)
+        scene["screenshot"] = resolve(scene.get("screenshot"))
         png = work / f"card_{i:02d}.png"
         mp4 = work / f"clip_{i:02d}.mp4"
+        wav = work / f"voice_{i:02d}.wav"
         render_card(scene, i, len(scenes), font_path, png, title)
-        make_clip(str(png), float(scene.get("duration", 3.0)), str(mp4))
+        make_clip(str(png), dur, str(mp4))
+        make_voice_segment(resolve(scene.get("voice")), dur, str(wav))
         clips.append(mp4)
+        segments.append(wav)
 
     listing = work / "clips.txt"
     listing.write_text("".join(f"file '{c.resolve()}'\n" for c in clips),
@@ -169,21 +274,23 @@ def build(storyboard_path, out_path, workdir):
     run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0",
          "-i", str(listing), "-c", "copy", str(video)])
 
-    audio = spec.get("audio")
-    if audio:
-        run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(video),
-             "-i", audio, "-map", "0:v:0", "-map", "1:a:0",
-             "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-shortest",
-             out_path])
-    else:
-        # No voiceover: add a silent track so players and platforms accept it.
-        run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(video),
-             "-f", "lavfi", "-i", "anullsrc=r=48000:cl=stereo",
-             "-map", "0:v:0", "-map", "1:a:0", "-c:v", "copy", "-c:a", "aac",
-             "-shortest", out_path])
+    audio_list = work / "voices.txt"
+    audio_list.write_text("".join(f"file '{s.resolve()}'\n" for s in segments),
+                          encoding="utf-8")
+    voice_track = work / "voice.wav"
+    run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0",
+         "-i", str(audio_list), "-c", "copy", str(voice_track)])
 
-    total = sum(float(s.get("duration", 3.0)) for s in scenes)
-    print(f"wrote {out_path} ({len(scenes)} scenes, {total:.1f}s, {W}x{H})")
+    whole = resolve(spec.get("audio"))
+    audio_in = whole if whole else str(voice_track)
+    run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(video),
+         "-i", audio_in, "-map", "0:v:0", "-map", "1:a:0",
+         "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-shortest", out_path])
+
+    total = sum(durations)
+    voiced = sum(1 for s in scenes if s.get("voice"))
+    print(f"wrote {out_path} ({len(scenes)} scenes, {total:.1f}s, {W}x{H}, "
+          f"{voiced} voiced scene(s))")
 
 
 def main():
