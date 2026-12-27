@@ -26,8 +26,8 @@
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.7}
-html[data-lang="zh"] .en{display:none}
-html[data-lang="en"] .zh{display:none}
+html[data-lang="zh"] :is(.en,.ms),html[data-lang="en"] :is(.zh,.ms),html[data-lang="ms"] :is(.zh,.en){display:none}
+
 a{color:inherit}
 .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
 h1,h2,h3{font-family:var(--f-display);line-height:1.25;text-wrap:balance;margin:0}
@@ -174,18 +174,18 @@ footer p{max-width:none;margin:0 0 6px}
 
 <header class="nav">
   <div class="wrap">
-    <a class="brand" href="#top"><img src="img/logo-gold.png" alt="WWS YP Agency" height="40"><span class="zh">铭叔<b>传家立业</b></span><span class="en">Yap <b>Chee Meng</b></span></a>
+    <a class="brand" href="#top"><img src="img/logo-gold.png" alt="WWS YP Agency" height="40"><span class="zh">铭叔<b>传家立业</b></span><span class="en">Yap <b>Chee Meng</b></span><span class="ms">Yap <b>Chee Meng</b></span></a>
     <nav aria-label="Main">
-      <a href="#legacy"><span class="zh">传家</span><span class="en">Legacy</span></a>
-      <a href="#services"><span class="zh">服务</span><span class="en">Services</span></a>
-      <a href="#career"><span class="zh">创业</span><span class="en">Career</span></a>
-      <a href="#agency"><span class="zh">团队</span><span class="en">Team</span></a>
-      <a href="#about"><span class="zh">关于铭叔</span><span class="en">About</span></a>
-      <a href="#contact"><span class="zh">联系</span><span class="en">Contact</span></a>
+      <a href="#legacy"><span class="zh">传家</span><span class="en">Legacy</span><span class="ms">Legasi</span></a>
+      <a href="#services"><span class="zh">服务</span><span class="en">Services</span><span class="ms">Perkhidmatan</span></a>
+      <a href="#career"><span class="zh">创业</span><span class="en">Career</span><span class="ms">Kerjaya</span></a>
+      <a href="#agency"><span class="zh">团队</span><span class="en">Team</span><span class="ms">Pasukan</span></a>
+      <a href="#about"><span class="zh">关于铭叔</span><span class="en">About</span><span class="ms">Tentang</span></a>
+      <a href="#contact"><span class="zh">联系</span><span class="en">Contact</span><span class="ms">Hubungi</span></a>
     </nav>
     <div class="lang" role="group" aria-label="Language">
       <button type="button" data-set="zh">中文</button>
-      <button type="button" data-set="en">EN</button>
+      <button type="button" data-set="en">EN</button><button type="button" data-set="ms">BM</button>
     </div>
   </div>
 </header>
@@ -195,15 +195,15 @@ footer p{max-width:none;margin:0 0 6px}
 <div class="hero">
   <div class="wrap">
     <div>
-      <div class="eyebrow"><span class="zh">遗嘱 · 信托 · 保障</span><span class="en">Will · Trust · Protection</span></div>
-      <h1><span class="zh">帮家庭守住财富，<br>顺利传承。</span><span class="en">Help your family keep what you built, and pass it on.</span></h1>
+      <div class="eyebrow"><span class="zh">遗嘱 · 信托 · 保障</span><span class="en">Will · Trust · Protection</span><span class="ms">Wasiat · Amanah · Perlindungan</span></div>
+      <h1><span class="zh">帮家庭守住财富，<br>顺利传承。</span><span class="en">Help your family keep what you built, and pass it on.</span><span class="ms">Bantu keluarga anda kekalkan apa yang anda bina, dan wariskannya.</span></h1>
       <p class="promise">
         <span class="zh">我是叶骐铭，大家叫我铭叔。1993年入行至今，我陪伴家庭做好保障与传承安排，也陪伙伴创立自己的事业。</span>
-        <span class="en">I am Yap Chee Meng. Since 1993 I have helped families put protection and inheritance arrangements in place, and helped partners build a business of their own.</span>
+        <span class="en">I am Yap Chee Meng. Since 1993 I have helped families put protection and inheritance arrangements in place, and helped partners build a business of their own.</span><span class="ms">Saya Yap Chee Meng. Sejak 1993 saya membantu keluarga menyediakan perlindungan dan pelan pewarisan, dan membantu rakan kongsi membina perniagaan sendiri.</span>
       </p>
       <div class="btns">
-        <a class="btn" href="#legacy"><span class="zh">我想规划家庭传承</span><span class="en">Plan my family's legacy</span></a>
-        <a class="btn gold" href="#career"><span class="zh">我想创立事业</span><span class="en">Build my own career</span></a>
+        <a class="btn" href="#legacy"><span class="zh">我想规划家庭传承</span><span class="en">Plan my family's legacy</span><span class="ms">Rancang legasi keluarga saya</span></a>
+        <a class="btn gold" href="#career"><span class="zh">我想创立事业</span><span class="en">Build my own career</span><span class="ms">Bina kerjaya saya sendiri</span></a>
       </div>
     </div>
     <div class="profiles">
@@ -211,12 +211,12 @@ footer p{max-width:none;margin:0 0 6px}
       <div class="coadv">
         <img src="img/teo-bee-yong.jpg" alt="Fion Teo, Co-Advisor" width="600" height="900">
         <div>
-          <div class="role"><span class="zh">协作顾问</span><span class="en">Co-Advisor</span></div>
+          <div class="role"><span class="zh">协作顾问</span><span class="en">Co-Advisor</span><span class="ms">Penasihat Bersama</span></div>
           <h3>Fion Teo</h3>
           <ul>
-            <li><span class="zh">文件审核与校对</span><span class="en">Document proofing and validation</span></li>
-            <li><span class="zh">更快处理遗嘱、信托与保单申请</span><span class="en">Faster processing of Will, Trust and policy paperwork</span></li>
-            <li><span class="zh">跟进资料齐全度与理赔文件</span><span class="en">Follow-up on completeness and claims documents</span></li>
+            <li><span class="zh">文件审核与校对</span><span class="en">Document proofing and validation</span><span class="ms">Semakan dan pengesahan dokumen</span></li>
+            <li><span class="zh">更快处理遗嘱、信托与保单申请</span><span class="en">Faster processing of Will, Trust and policy paperwork</span><span class="ms">Pemprosesan dokumen Wasiat, Amanah dan polisi lebih pantas</span></li>
+            <li><span class="zh">跟进资料齐全度与理赔文件</span><span class="en">Follow-up on completeness and claims documents</span><span class="ms">Susulan kelengkapan dokumen dan tuntutan</span></li>
           </ul>
         </div>
       </div>
@@ -226,33 +226,33 @@ footer p{max-width:none;margin:0 0 6px}
 
 <div class="proof">
   <div class="wrap">
-    <div class="i"><strong>33</strong><span><span class="zh">年行业经验</span><span class="en">years in the industry</span></span></div>
-    <div class="i"><strong>AIA</strong><span><span class="zh">Rintiz 与 NexGen Millionaire</span><span class="en">Rintiz and NexGen Millionaire</span></span></div>
-    <div class="i"><strong>3 + 1</strong><span><span class="zh">寿险、综合保险、遗嘱信托，加团队发展</span><span class="en">Life, general insurance, Will and Trust, plus agency building</span></span></div>
-    <div class="i"><strong>中 · EN</strong><span><span class="zh">双语服务</span><span class="en">Bilingual service</span></span></div>
+    <div class="i"><strong>33</strong><span><span class="zh">年行业经验</span><span class="en">years in the industry</span><span class="ms">tahun dalam industri</span></span></div>
+    <div class="i"><strong>AIA</strong><span><span class="zh">Rintiz 与 NexGen Millionaire</span><span class="en">Rintiz and NexGen Millionaire</span><span class="ms">Rintiz dan NexGen Millionaire</span></span></div>
+    <div class="i"><strong>3 + 1</strong><span><span class="zh">寿险、综合保险、遗嘱信托，加团队发展</span><span class="en">Life, general insurance, Will and Trust, plus agency building</span><span class="ms">Insurans hayat, insurans am, Wasiat dan Amanah, serta pembinaan agensi</span></span></div>
+    <div class="i"><strong>中 · EN</strong><span><span class="zh">双语服务</span><span class="en">Bilingual service</span><span class="ms">Perkhidmatan dwibahasa</span></span></div>
   </div>
 </div>
 
 <section id="legacy">
   <div class="wrap">
-    <div class="kicker"><span class="zh">传家三关</span><span class="en">The Legacy 3 Gates</span></div>
-    <h2><span class="zh">你走了以后，家人拿得到吗？</span><span class="en">If you were gone tomorrow, could your family reach what you built?</span></h2>
+    <div class="kicker"><span class="zh">传家三关</span><span class="en">The Legacy 3 Gates</span><span class="ms">3 Pintu Legasi (The Legacy 3 Gates)</span></div>
+    <h2><span class="zh">你走了以后，家人拿得到吗？</span><span class="en">If you were gone tomorrow, could your family reach what you built?</span><span class="ms">Kalau esok anda tiada, adakah keluarga anda boleh dapatkan apa yang anda bina?</span></h2>
     <p class="lead">
       <span class="zh">保障做好了，只完成了一半。另一半，是你的家人怎样真正收到它。我用三道关来检查每个家庭的安排。</span>
-      <span class="en">Protection is only half of the plan. The other half is how your family actually receives it. I check every family against three gates.</span>
+      <span class="en">Protection is only half of the plan. The other half is how your family actually receives it. I check every family against three gates.</span><span class="ms">Perlindungan hanya separuh daripada pelan. Separuh lagi ialah bagaimana keluarga anda sebenarnya menerimanya. Saya semak setiap keluarga melalui tiga pintu.</span>
     </p>
     <div class="gates">
       <div class="gate">
-        <h3><span class="zh">有没有遗嘱</span><span class="en">A valid Will</span></h3>
-        <p><span class="zh">没有遗嘱的非穆斯林家庭，遗产按 Distribution Act 1958 的法定比例分，不一定是你的心意。</span><span class="en">Without a Will, a non-Muslim estate follows the Distribution Act 1958, which may not match your wishes.</span></p>
+        <h3><span class="zh">有没有遗嘱</span><span class="en">A valid Will</span><span class="ms">Wasiat yang sah</span></h3>
+        <p><span class="zh">没有遗嘱的非穆斯林家庭，遗产按 Distribution Act 1958 的法定比例分，不一定是你的心意。</span><span class="en">Without a Will, a non-Muslim estate follows the Distribution Act 1958, which may not match your wishes.</span><span class="ms">Tanpa Wasiat, harta pusaka bukan Islam tertakluk kepada Akta Pembahagian 1958, yang mungkin tidak sama dengan hasrat anda.</span></p>
       </div>
       <div class="gate">
-        <h3><span class="zh">钱能不能及时到位</span><span class="en">Liquidity in time</span></h3>
-        <p><span class="zh">遗产认证过程常见需要数年。家人这段时间的开销与学费，需要提前安排。</span><span class="en">Probate commonly takes years. Living costs and school fees in that period need to be arranged ahead.</span></p>
+        <h3><span class="zh">钱能不能及时到位</span><span class="en">Liquidity in time</span><span class="ms">Wang tunai tepat pada masanya</span></h3>
+        <p><span class="zh">遗产认证过程常见需要数年。家人这段时间的开销与学费，需要提前安排。</span><span class="en">Probate commonly takes years. Living costs and school fees in that period need to be arranged ahead.</span><span class="ms">Probet lazimnya mengambil masa bertahun-tahun. Belanja hidup dan yuran sekolah dalam tempoh itu perlu diatur lebih awal.</span></p>
       </div>
       <div class="gate">
-        <h3><span class="zh">交给谁、怎么给</span><span class="en">Who gets it, and how</span></h3>
-        <p><span class="zh">指定受益人与设立信托不同。信托可以控制孩子几时、怎样领取。</span><span class="en">Naming a nominee and setting up a trust are different. A trust can control when and how a child receives.</span></p>
+        <h3><span class="zh">交给谁、怎么给</span><span class="en">Who gets it, and how</span><span class="ms">Siapa dapat, dan bagaimana</span></h3>
+        <p><span class="zh">指定受益人与设立信托不同。信托可以控制孩子几时、怎样领取。</span><span class="en">Naming a nominee and setting up a trust are different. A trust can control when and how a child receives.</span><span class="ms">Menamakan penama dan menubuhkan amanah adalah dua perkara berbeza. Amanah boleh mengawal bila dan bagaimana seorang anak menerimanya.</span></p>
       </div>
     </div>
   </div>
@@ -260,36 +260,36 @@ footer p{max-width:none;margin:0 0 6px}
 
 <section id="services" class="alt">
   <div class="wrap">
-    <div class="kicker"><span class="zh">服务</span><span class="en">Services</span></div>
-    <h2><span class="zh">一个顾问，完整的家庭财务三角</span><span class="en">One advisor, the whole financial triangle</span></h2>
+    <div class="kicker"><span class="zh">服务</span><span class="en">Services</span><span class="ms">Perkhidmatan</span></div>
+    <h2><span class="zh">一个顾问，完整的家庭财务三角</span><span class="en">One advisor, the whole financial triangle</span><span class="ms">Seorang penasihat, seluruh segi tiga kewangan</span></h2>
     <div class="svc">
       <div class="card">
-        <span class="tag"><span class="zh">顶端</span><span class="en">Apex</span></span>
-        <h3><span class="zh">遗嘱与信托 · The WWS Advisory</span><span class="en">Will and Trust · The WWS Advisory</span></h3>
-        <p><span class="zh">协助你整理资产、监护人、执行人与分配意愿，并配合专业文件完成安排。</span><span class="en">I help you organise assets, guardians, executors and wishes, and work with the proper legal documents to complete the arrangement.</span></p>
+        <span class="tag"><span class="zh">顶端</span><span class="en">Apex</span><span class="ms">Apex</span></span>
+        <h3><span class="zh">遗嘱与信托 · The WWS Advisory</span><span class="en">Will and Trust · The WWS Advisory</span><span class="ms">Wasiat dan Amanah · The WWS Advisory</span></h3>
+        <p><span class="zh">协助你整理资产、监护人、执行人与分配意愿，并配合专业文件完成安排。</span><span class="en">I help you organise assets, guardians, executors and wishes, and work with the proper legal documents to complete the arrangement.</span><span class="ms">Saya bantu anda menyusun aset, penjaga, pelaksana dan hasrat anda, serta bekerjasama dengan dokumen undang-undang yang sewajarnya untuk melengkapkan pelan itu.</span></p>
         <ul>
-          <li><span class="zh">双语资料清单与资产分配表</span><span class="en">Bilingual document checklist and asset worksheet</span></li>
-          <li><span class="zh">遗嘱、信托与保单安排如何配合</span><span class="en">How Will, Trust and policies work together</span></li>
+          <li><span class="zh">双语资料清单与资产分配表</span><span class="en">Bilingual document checklist and asset worksheet</span><span class="ms">Senarai semak dokumen dan lembaran kerja aset dwibahasa</span></li>
+          <li><span class="zh">遗嘱、信托与保单安排如何配合</span><span class="en">How Will, Trust and policies work together</span><span class="ms">Bagaimana Wasiat, Amanah dan polisi berfungsi bersama</span></li>
         </ul>
       </div>
       <div class="card">
-        <span class="tag"><span class="zh">保障</span><span class="en">Protect</span></span>
-        <h3><span class="zh">人寿、医疗、重疾与意外保障</span><span class="en">Life, medical, critical illness and accident cover</span></h3>
-        <p><span class="zh">先看缺口，再谈产品。同时协助你和家人在需要时办理理赔。</span><span class="en">Gaps first, products second. I also help you and your family through claims when the time comes.</span></p>
+        <span class="tag"><span class="zh">保障</span><span class="en">Protect</span><span class="ms">Lindungi</span></span>
+        <h3><span class="zh">人寿、医疗、重疾与意外保障</span><span class="en">Life, medical, critical illness and accident cover</span><span class="ms">Perlindungan hayat, perubatan, penyakit kritikal dan kemalangan</span></h3>
+        <p><span class="zh">先看缺口，再谈产品。同时协助你和家人在需要时办理理赔。</span><span class="en">Gaps first, products second. I also help you and your family through claims when the time comes.</span><span class="ms">Kenal pasti jurang dahulu, produk kemudian. Saya juga membantu anda dan keluarga semasa membuat tuntutan.</span></p>
         <ul>
-          <li><span class="zh">医疗费用与收入保障检视</span><span class="en">Medical cost and income protection review</span></li>
-          <li><span class="zh">理赔协助（收集、提交、跟进）</span><span class="en">Claims support from collection to follow-up</span></li>
+          <li><span class="zh">医疗费用与收入保障检视</span><span class="en">Medical cost and income protection review</span><span class="ms">Semakan perlindungan kos perubatan dan pendapatan</span></li>
+          <li><span class="zh">理赔协助（收集、提交、跟进）</span><span class="en">Claims support from collection to follow-up</span><span class="ms">Sokongan tuntutan dari pengumpulan dokumen hingga susulan</span></li>
         </ul>
       </div>
       <div class="card">
-        <span class="tag"><span class="zh">企业</span><span class="en">Business</span></span>
-        <h3><span class="zh">中小企业与工业保险</span><span class="en">SME and industrial insurance</span></h3>
-        <p><span class="zh">团体医疗、团体意外、车队、火险与公共责任，并协助企业主做接班安排。</span><span class="en">Group medical and accident, motor fleet, fire and public liability, plus succession planning for owners.</span></p>
+        <span class="tag"><span class="zh">企业</span><span class="en">Business</span><span class="ms">Perniagaan</span></span>
+        <h3><span class="zh">中小企业与工业保险</span><span class="en">SME and industrial insurance</span><span class="ms">Insurans PKS dan industri</span></h3>
+        <p><span class="zh">团体医疗、团体意外、车队、火险与公共责任，并协助企业主做接班安排。</span><span class="en">Group medical and accident, motor fleet, fire and public liability, plus succession planning for owners.</span><span class="ms">Perubatan dan kemalangan berkumpulan, armada kenderaan, kebakaran dan liabiliti awam, serta perancangan penggantian untuk pemilik.</span></p>
       </div>
       <div class="card">
-        <span class="tag"><span class="zh">积累</span><span class="en">Grow</span></span>
-        <h3><span class="zh">储蓄与投资相连计划</span><span class="en">Savings and investment-linked plans</span></h3>
-        <p><span class="zh">按你的目标与风险承受力配置，说明清楚风险与费用。</span><span class="en">Set to your goals and risk comfort, with risks and charges explained plainly.</span></p>
+        <span class="tag"><span class="zh">积累</span><span class="en">Grow</span><span class="ms">Kembangkan</span></span>
+        <h3><span class="zh">储蓄与投资相连计划</span><span class="en">Savings and investment-linked plans</span><span class="ms">Pelan simpanan dan berkaitan pelaburan</span></h3>
+        <p><span class="zh">按你的目标与风险承受力配置，说明清楚风险与费用。</span><span class="en">Set to your goals and risk comfort, with risks and charges explained plainly.</span><span class="ms">Disesuaikan dengan matlamat dan keselesaan risiko anda, dengan risiko dan caj dijelaskan dengan jelas.</span></p>
       </div>
     </div>
   </div>
@@ -297,22 +297,22 @@ footer p{max-width:none;margin:0 0 6px}
 
 <section id="career">
   <div class="wrap">
-    <div class="kicker"><span class="zh">创业伙伴</span><span class="en">Build with me</span></div>
-    <h2><span class="zh">不想一辈子看天花板？一起创立自己的事业。</span><span class="en">Tired of the income ceiling? Build a business that is yours.</span></h2>
+    <div class="kicker"><span class="zh">创业伙伴</span><span class="en">Build with me</span><span class="ms">Bina bersama saya</span></div>
+    <h2><span class="zh">不想一辈子看天花板？一起创立自己的事业。</span><span class="en">Tired of the income ceiling? Build a business that is yours.</span><span class="ms">Penat dengan had pendapatan? Bina perniagaan milik anda sendiri.</span></h2>
     <p class="lead">
       <span class="zh">我用「创业四轮」带伙伴起步，每一轮都有清楚的做法和检查点。收入因人而异，没有保证。</span>
-      <span class="en">I start partners with four wheels, each with clear steps and checkpoints. Results vary by person and are not guaranteed.</span>
+      <span class="en">I start partners with four wheels, each with clear steps and checkpoints. Results vary by person and are not guaranteed.</span><span class="ms">Saya mulakan rakan kongsi dengan empat roda, setiap satu ada langkah dan titik semakan yang jelas. Hasil berbeza bagi setiap orang dan tidak dijamin.</span>
     </p>
     <div class="wheel">
-      <div><b><span class="zh">人手</span><span class="en">People</span></b><span><span class="zh">找对人，留得住</span><span class="en">Recruit the right people and keep them</span></span></div>
-      <div><b><span class="zh">活动</span><span class="en">Activity</span></b><span><span class="zh">每天固定的接触与训练</span><span class="en">Daily contact and training habits</span></span></div>
-      <div><b><span class="zh">产能</span><span class="en">Productivity</span></b><span><span class="zh">用数据追踪与鼓励</span><span class="en">Track and encourage with numbers</span></span></div>
-      <div><b><span class="zh">客单价</span><span class="en">Case size</span></b><span><span class="zh">从销售到市场的成长</span><span class="en">Grow from sales to market</span></span></div>
+      <div><b><span class="zh">人手</span><span class="en">People</span><span class="ms">Orang</span></b><span><span class="zh">找对人，留得住</span><span class="en">Recruit the right people and keep them</span><span class="ms">Ambil orang yang tepat dan kekalkan mereka</span></span></div>
+      <div><b><span class="zh">活动</span><span class="en">Activity</span><span class="ms">Aktiviti</span></b><span><span class="zh">每天固定的接触与训练</span><span class="en">Daily contact and training habits</span><span class="ms">Tabiat hubungan dan latihan harian</span></span></div>
+      <div><b><span class="zh">产能</span><span class="en">Productivity</span><span class="ms">Produktiviti</span></b><span><span class="zh">用数据追踪与鼓励</span><span class="en">Track and encourage with numbers</span><span class="ms">Jejaki dan beri galakan dengan angka</span></span></div>
+      <div><b><span class="zh">客单价</span><span class="en">Case size</span><span class="ms">Saiz kes</span></b><span><span class="zh">从销售到市场的成长</span><span class="en">Grow from sales to market</span><span class="ms">Berkembang dari jualan ke pasaran</span></span></div>
     </div>
     <div class="btns" style="margin-top:28px">
-      <a class="btn" href="https://wa.me/60129818263" target="_blank" rel="noopener"><span class="zh">WhatsApp 了解创业</span><span class="en">Ask about the career on WhatsApp</span></a>
+      <a class="btn" href="https://wa.me/60129818263" target="_blank" rel="noopener"><span class="zh">WhatsApp 了解创业</span><span class="en">Ask about the career on WhatsApp</span><span class="ms">Tanya tentang kerjaya di WhatsApp</span></a>
       <a class="btn outline zh" href="career.html?lang=zh">看清楚这份工作</a>
-      <a class="btn outline en" href="career.html?lang=en">See what the job is like</a>
+      <a class="btn outline en" href="career.html?lang=en">See what the job is like</a><a class="btn outline ms" href="career.html?lang=ms">Lihat kerja ini macam mana</a>
     </div>
   </div>
 </section>
@@ -322,20 +322,20 @@ footer p{max-width:none;margin:0 0 6px}
     <div class="agency-head">
       <img class="agency-logo" src="img/logo-gold.png" alt="WWS YP Agency" width="120" height="120">
       <div>
-        <div class="kicker"><span class="zh">我们的团队</span><span class="en">Our agency</span></div>
-        <h2><span class="zh">WWS · YP Agency，一个互相扶持的大家庭</span><span class="en">WWS · YP Agency, a team that grows together</span></h2>
+        <div class="kicker"><span class="zh">我们的团队</span><span class="en">Our agency</span><span class="ms">Agensi kami</span></div>
+        <h2><span class="zh">WWS · YP Agency，一个互相扶持的大家庭</span><span class="en">WWS · YP Agency, a team that grows together</span><span class="ms">WWS · YP Agency, pasukan yang membesar bersama</span></h2>
       </div>
     </div>
     <p class="lead">
       <span class="zh">我们是 WWS（Wawasan Wealth Advisory）旗下的一支团队：一起学习、一起拜访客户、一起庆祝每一个里程碑。2025 年 7 月，我们办了 10 周年庆典，主题是「十载耕耘，璀璨启程」。</span>
-      <span class="en">We are a team within WWS (Wawasan Wealth Advisory). We learn together, serve clients together and celebrate every milestone together. In July 2025 we held our 10th anniversary, themed 「十载耕耘，璀璨启程」.</span>
+      <span class="en">We are a team within WWS (Wawasan Wealth Advisory). We learn together, serve clients together and celebrate every milestone together. In July 2025 we held our 10th anniversary, themed 「十载耕耘，璀璨启程」.</span><span class="ms">Kami sebuah pasukan dalam WWS (Wawasan Wealth Advisory). Kami belajar bersama, melayan pelanggan bersama dan meraikan setiap pencapaian bersama. Pada Julai 2025 kami menyambut ulang tahun ke-10, bertemakan 「十载耕耘，璀璨启程」.</span>
     </p>
-    <h3 class="recog-h"><span class="zh">团队荣誉 Agency Recognition</span><span class="en">Agency Recognition</span></h3>
+    <h3 class="recog-h"><span class="zh">团队荣誉 Agency Recognition</span><span class="en">Agency Recognition</span><span class="ms">Pengiktirafan Agensi</span></h3>
     <figure class="banner">
       <img src="img/agency-million-dollar-district.jpg" alt="WWS Million Dollar District team photo" width="1800" height="930" loading="lazy">
-      <figcaption><span class="zh">WWS Million Dollar District 团队合照</span><span class="en">WWS Million Dollar District team photo</span></figcaption>
+      <figcaption><span class="zh">WWS Million Dollar District 团队合照</span><span class="en">WWS Million Dollar District team photo</span><span class="ms">Gambar pasukan WWS Million Dollar District</span></figcaption>
     </figure>
-    <h3 class="people-h"><span class="zh">团队领袖</span><span class="en">Our leaders</span></h3>
+    <h3 class="people-h"><span class="zh">团队领袖</span><span class="en">Our leaders</span><span class="ms">Pemimpin kami</span></h3>
     <figure class="banner">
       <img src="img/wws-leaders-01.jpg" alt="WWS leaders: Piero Wong, CM Yap, Marie Teo, Amy Pang, Wayne Ng" width="2100" height="1297" loading="lazy">
       <figcaption>Piero Wong · CM Yap · Marie Teo · Amy Pang · Wayne Ng</figcaption>
@@ -343,27 +343,27 @@ footer p{max-width:none;margin:0 0 6px}
     <div class="advisors">
       <figure>
         <img src="img/wws-conventional-no-leader-01.jpg" alt="WWS Conventional Advisors" width="1920" height="1080" loading="lazy">
-        <figcaption><span class="zh">WWS 传统保险顾问团队</span><span class="en">WWS Conventional Advisors</span></figcaption>
+        <figcaption><span class="zh">WWS 传统保险顾问团队</span><span class="en">WWS Conventional Advisors</span><span class="ms">Penasihat Konvensional WWS</span></figcaption>
       </figure>
       <figure>
         <img src="img/takaful-wws.jpg" alt="WWS Takaful Advisors" width="3508" height="2480" loading="lazy">
-        <figcaption><span class="zh">WWS Takaful 顾问团队</span><span class="en">WWS Takaful Advisors</span></figcaption>
+        <figcaption><span class="zh">WWS Takaful 顾问团队</span><span class="en">WWS Takaful Advisors</span><span class="ms">Penasihat Takaful WWS</span></figcaption>
       </figure>
     </div>
     <div class="feel">
-      <div><b><span class="zh">一起学</span><span class="en">Learn together</span></b><span><span class="zh">定期训练与分享，新人有人带。</span><span class="en">Regular training and sharing, with someone to guide every newcomer.</span></span></div>
-      <div><b><span class="zh">一起做</span><span class="en">Work together</span></b><span><span class="zh">用同一套方法，把每天的接触做扎实。</span><span class="en">One shared method, with daily client contact done well.</span></span></div>
-      <div><b><span class="zh">一起庆祝</span><span class="en">Celebrate together</span></b><span><span class="zh">周年庆、聚餐与表扬，成绩大家一起看见。</span><span class="en">Anniversaries, dinners and recognition, so every win is seen.</span></span></div>
+      <div><b><span class="zh">一起学</span><span class="en">Learn together</span><span class="ms">Belajar bersama</span></b><span><span class="zh">定期训练与分享，新人有人带。</span><span class="en">Regular training and sharing, with someone to guide every newcomer.</span><span class="ms">Latihan dan perkongsian tetap, dengan seseorang membimbing setiap orang baru.</span></span></div>
+      <div><b><span class="zh">一起做</span><span class="en">Work together</span><span class="ms">Bekerja bersama</span></b><span><span class="zh">用同一套方法，把每天的接触做扎实。</span><span class="en">One shared method, with daily client contact done well.</span><span class="ms">Satu kaedah bersama, dengan hubungan pelanggan harian dilakukan dengan baik.</span></span></div>
+      <div><b><span class="zh">一起庆祝</span><span class="en">Celebrate together</span><span class="ms">Raikan bersama</span></b><span><span class="zh">周年庆、聚餐与表扬，成绩大家一起看见。</span><span class="en">Anniversaries, dinners and recognition, so every win is seen.</span><span class="ms">Ulang tahun, makan malam dan pengiktirafan, supaya setiap kejayaan dilihat.</span></span></div>
     </div>
     <div class="photos">
-      <figure><img src="img/anniversary-2025.jpg" alt="10th anniversary 2025 photo wall" width="1400" height="933" loading="lazy"><figcaption><span class="zh">10 周年庆典 · 2025</span><span class="en">10th anniversary · 2025</span></figcaption></figure>
-      <figure><img src="img/team-stage.jpg" alt="Team on stage at the WWS dinner" width="1400" height="933" loading="lazy"><figcaption><span class="zh">团队晚宴</span><span class="en">Team dinner</span></figcaption></figure>
-      <figure><img src="img/team-gathering.jpg" alt="Team gathering" width="1400" height="933" loading="lazy"><figcaption><span class="zh">聚会时刻</span><span class="en">Gathering</span></figcaption></figure>
-      <figure><img src="img/team-night.jpg" alt="Team night" width="1400" height="933" loading="lazy"><figcaption><span class="zh">同伴合影</span><span class="en">Together</span></figcaption></figure>
+      <figure><img src="img/anniversary-2025.jpg" alt="10th anniversary 2025 photo wall" width="1400" height="933" loading="lazy"><figcaption><span class="zh">10 周年庆典 · 2025</span><span class="en">10th anniversary · 2025</span><span class="ms">Ulang tahun ke-10 · 2025</span></figcaption></figure>
+      <figure><img src="img/team-stage.jpg" alt="Team on stage at the WWS dinner" width="1400" height="933" loading="lazy"><figcaption><span class="zh">团队晚宴</span><span class="en">Team dinner</span><span class="ms">Makan malam pasukan</span></figcaption></figure>
+      <figure><img src="img/team-gathering.jpg" alt="Team gathering" width="1400" height="933" loading="lazy"><figcaption><span class="zh">聚会时刻</span><span class="en">Gathering</span><span class="ms">Perhimpunan</span></figcaption></figure>
+      <figure><img src="img/team-night.jpg" alt="Team night" width="1400" height="933" loading="lazy"><figcaption><span class="zh">同伴合影</span><span class="en">Together</span><span class="ms">Bersama</span></figcaption></figure>
     </div>
     <div class="btns" style="margin-top:28px">
-      <a class="btn" href="https://wa.me/60129818263" target="_blank" rel="noopener"><span class="zh">想认识我们的团队？WhatsApp 铭叔</span><span class="en">Want to meet the team? WhatsApp me</span></a>
-      <a class="btn ghost-dark" href="https://www.wwswealth.com" target="_blank" rel="noopener"><span class="zh">访问我们的地区网站 wwswealth.com</span><span class="en">Visit our district website, wwswealth.com</span></a>
+      <a class="btn" href="https://wa.me/60129818263" target="_blank" rel="noopener"><span class="zh">想认识我们的团队？WhatsApp 铭叔</span><span class="en">Want to meet the team? WhatsApp me</span><span class="ms">Nak jumpa pasukan? WhatsApp saya</span></a>
+      <a class="btn ghost-dark" href="https://www.wwswealth.com" target="_blank" rel="noopener"><span class="zh">访问我们的地区网站 wwswealth.com</span><span class="en">Visit our district website, wwswealth.com</span><span class="ms">Layari laman web daerah kami, wwswealth.com</span></a>
     </div>
   </div>
 </section>
@@ -371,30 +371,30 @@ footer p{max-width:none;margin:0 0 6px}
 <section id="about" class="alt">
   <div class="wrap about">
     <div>
-      <div class="kicker"><span class="zh">关于铭叔</span><span class="en">About</span></div>
-      <h2><span class="zh">我是叶骐铭</span><span class="en">I am Yap Chee Meng</span></h2>
+      <div class="kicker"><span class="zh">关于铭叔</span><span class="en">About</span><span class="ms">Tentang</span></div>
+      <h2><span class="zh">我是叶骐铭</span><span class="en">I am Yap Chee Meng</span><span class="ms">Saya Yap Chee Meng</span></h2>
       <p style="margin-top:16px">
         <span class="zh">寿险顾问、团队领导和传承规划顾问，任职 AIA Bhd Malaysia。我相信「传家」比「传财」更重要：家，要靠安排传下去，不能靠运气。</span>
-        <span class="en">Life planner, agency leader and estate planning advisor with AIA Bhd Malaysia. I believe passing on a family matters more than passing on money, and that takes arrangement, not luck.</span>
+        <span class="en">Life planner, agency leader and estate planning advisor with AIA Bhd Malaysia. I believe passing on a family matters more than passing on money, and that takes arrangement, not luck.</span><span class="ms">Perancang hayat, ketua agensi dan penasihat perancangan harta pusaka dengan AIA Bhd Malaysia. Saya percaya mewariskan sebuah keluarga lebih penting daripada mewariskan wang, dan itu memerlukan perancangan, bukan nasib.</span>
       </p>
       <p>
         <span class="zh">我讲话直接、讲道理，用你听得懂的话解释，不催促。</span>
-        <span class="en">I speak plainly, explain in words you understand, and never rush you.</span>
+        <span class="en">I speak plainly, explain in words you understand, and never rush you.</span><span class="ms">Saya bercakap terus terang, menerangkan dengan perkataan yang anda faham, dan tidak pernah mendesak anda.</span>
       </p>
       <p>
         <span class="zh">欢迎先喝杯茶、聊一聊你的家，再决定要不要做任何安排。</span>
-        <span class="en">Come for a cup of tea and a chat about your family first. Decide on any arrangement afterwards.</span>
+        <span class="en">Come for a cup of tea and a chat about your family first. Decide on any arrangement afterwards.</span><span class="ms">Mari minum teh dan berbual tentang keluarga anda dahulu. Buat keputusan tentang sebarang pelan kemudian.</span>
       </p>
     </div>
     <div>
-      <h3 style="margin-bottom:12px"><span class="zh">资历</span><span class="en">Credentials</span></h3>
+      <h3 style="margin-bottom:12px"><span class="zh">资历</span><span class="en">Credentials</span><span class="ms">Kelayakan</span></h3>
       <ul>
-        <li><span class="zh">1993年入行</span><span class="en">In the industry since 1993</span></li>
+        <li><span class="zh">1993年入行</span><span class="en">In the industry since 1993</span><span class="ms">Dalam industri sejak 1993</span></li>
         <li>AIA Rintiz</li>
         <li>AIA NexGen Millionaire Program</li>
-        <li><span class="zh">Apex Academy 讲师团队</span><span class="en">Apex Academy trainer ecosystem</span></li>
-        <li><span class="zh">持有寿险、普通保险、Takaful 和 PRS 执照（Agent code：39650）</span><span class="en">Licensed for life insurance, general insurance, takaful and PRS (Agent code: 39650)</span></li>
-        <li><span class="zh">熟悉马来西亚相关法规，包括 Civil Law Act 1956 与 FSA 2013</span><span class="en">Familiar with Malaysian rules including the Civil Law Act 1956 and FSA 2013</span></li>
+        <li><span class="zh">Apex Academy 讲师团队</span><span class="en">Apex Academy trainer ecosystem</span><span class="ms">Ekosistem jurulatih Apex Academy</span></li>
+        <li><span class="zh">持有寿险、普通保险、Takaful 和 PRS 执照（Agent code：39650）</span><span class="en">Licensed for life insurance, general insurance, takaful and PRS (Agent code: 39650)</span><span class="ms">Berlesen untuk insurans hayat, insurans am, takaful dan PRS (Kod ejen: 39650)</span></li>
+        <li><span class="zh">熟悉马来西亚相关法规，包括 Civil Law Act 1956 与 FSA 2013</span><span class="en">Familiar with Malaysian rules including the Civil Law Act 1956 and FSA 2013</span><span class="ms">Arif dengan peraturan Malaysia termasuk Akta Undang-undang Sivil 1956 dan FSA 2013</span></li>
       </ul>
     </div>
   </div>
@@ -402,18 +402,18 @@ footer p{max-width:none;margin:0 0 6px}
 
 <section id="contact" class="contact">
   <div class="wrap">
-    <div class="kicker"><span class="zh">联系铭叔</span><span class="en">Contact</span></div>
-    <h2><span class="zh">先聊一聊，不收费，没压力。</span><span class="en">Start with a conversation. No charge, no pressure.</span></h2>
+    <div class="kicker"><span class="zh">联系铭叔</span><span class="en">Contact</span><span class="ms">Hubungi</span></div>
+    <h2><span class="zh">先聊一聊，不收费，没压力。</span><span class="en">Start with a conversation. No charge, no pressure.</span><span class="ms">Mulakan dengan berbual. Tiada caj, tiada tekanan.</span></h2>
     <p style="margin-top:14px">
       <span class="zh">WhatsApp 私信「传家」，我发你遗嘱资料清单。</span>
-      <span class="en">Message “传家” on WhatsApp and I will send you the Will document checklist.</span>
+      <span class="en">Message “传家” on WhatsApp and I will send you the Will document checklist.</span><span class="ms">Hantar mesej “传家” di WhatsApp dan saya akan hantar senarai semak dokumen Wasiat.</span>
     </p>
     <div class="num">012-981 8263</div>
     <div class="btns">
-      <a class="btn" href="https://wa.me/60129818263" target="_blank" rel="noopener"><span class="zh">WhatsApp 领取资料清单</span><span class="en">Get the checklist on WhatsApp</span></a>
+      <a class="btn" href="https://wa.me/60129818263" target="_blank" rel="noopener"><span class="zh">WhatsApp 领取资料清单</span><span class="en">Get the checklist on WhatsApp</span><span class="ms">Dapatkan senarai semak di WhatsApp</span></a>
     </div>
     <div class="chan">
-      <div><b><span class="zh">小红书</span><span class="en">Xiaohongshu</span></b> &nbsp;铭叔传家立业</div>
+      <div><b><span class="zh">小红书</span><span class="en">Xiaohongshu</span><span class="ms">Xiaohongshu</span></b> &nbsp;铭叔传家立业</div>
       <div><b>LinkedIn</b> &nbsp;<a href="https://www.linkedin.com/in/yourwealthprotectionadvisor/" target="_blank" rel="noopener">Yap Chee Meng</a></div>
       <div><b>Facebook</b> &nbsp;<a href="https://web.facebook.com/cheemeng.yap" target="_blank" rel="noopener">Yap Chee Meng</a></div>
       <div><b>WhatsApp Business</b> &nbsp;<a href="https://wa.me/60129818263" target="_blank" rel="noopener">CMYAP AIA 012</a></div>
@@ -425,24 +425,25 @@ footer p{max-width:none;margin:0 0 6px}
 
 <footer>
   <div class="wrap">
-    <p><span class="zh">以上为一般资讯，并非法律意见。具体条款以相关法律文件及保单为准。收入与结果因人而异，没有保证。</span><span class="en">The above is general information and not legal advice. Specific terms follow the relevant legal documents and policy contracts. Income and results vary by person and are not guaranteed.</span></p>
+    <p><span class="zh">以上为一般资讯，并非法律意见。具体条款以相关法律文件及保单为准。收入与结果因人而异，没有保证。</span><span class="en">The above is general information and not legal advice. Specific terms follow the relevant legal documents and policy contracts. Income and results vary by person and are not guaranteed.</span><span class="ms">Maklumat di atas adalah maklumat am dan bukan nasihat undang-undang. Terma khusus tertakluk kepada dokumen undang-undang dan kontrak polisi berkaitan. Pendapatan dan hasil berbeza bagi setiap orang dan tidak dijamin.</span></p>
     <p>© 2026 叶骐铭 Yap Chee Meng · The WWS Advisory · AIA Bhd</p>
-    <p><a href="https://www.wwswealth.com" target="_blank" rel="noopener"><span class="zh">地区网站：wwswealth.com</span><span class="en">District website: wwswealth.com</span></a></p>
+    <p><a href="https://www.wwswealth.com" target="_blank" rel="noopener"><span class="zh">地区网站：wwswealth.com</span><span class="en">District website: wwswealth.com</span><span class="ms">Laman web daerah: wwswealth.com</span></a></p>
   </div>
 </footer>
 
 <script>
 (function(){
-  var root=document.documentElement;
+  var root=document.documentElement, ok=["zh","en","ms"];
   function set(l){
-    root.setAttribute("data-lang",l);
-    root.lang=l==="zh"?"zh":"en";
-    try{localStorage.setItem("lang",l)}catch(e){}
+    root.dataset.lang=l; root.lang=l;
+    document.querySelectorAll("[data-set]").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.set===l))});
   }
-  var saved=null;try{saved=localStorage.getItem("lang")}catch(e){}
-  if(saved==="en"||saved==="zh")set(saved);else set(String(navigator.language||"").toLowerCase().indexOf("zh")===0?"zh":"en");
-  var b=document.querySelectorAll(".lang button");
-  for(var i=0;i<b.length;i++){b[i].addEventListener("click",function(){set(this.getAttribute("data-set"))})}
+  var saved=""; try{saved=localStorage.getItem("lang")||""}catch(e){}
+  var q=new URLSearchParams(location.search).get("lang");
+  var n=String(navigator.language||"").toLowerCase();
+  var auto=n.indexOf("zh")===0?"zh":(n.indexOf("ms")===0?"ms":"en");
+  set(ok.indexOf(q)>-1?q:(ok.indexOf(saved)>-1?saved:auto));
+  document.querySelectorAll("[data-set]").forEach(function(b){b.addEventListener("click",function(){set(b.dataset.set);try{localStorage.setItem("lang",b.dataset.set)}catch(e){}})});
 })();
 </script>
 </body>
