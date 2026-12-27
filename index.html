@@ -440,7 +440,7 @@ footer p{max-width:none;margin:0 0 6px}
     try{localStorage.setItem("lang",l)}catch(e){}
   }
   var saved=null;try{saved=localStorage.getItem("lang")}catch(e){}
-  if(saved==="en"||saved==="zh")set(saved);
+  if(saved==="en"||saved==="zh")set(saved);else set(String(navigator.language||"").toLowerCase().indexOf("zh")===0?"zh":"en");
   var b=document.querySelectorAll(".lang button");
   for(var i=0;i<b.length;i++){b[i].addEventListener("click",function(){set(this.getAttribute("data-set"))})}
 })();
