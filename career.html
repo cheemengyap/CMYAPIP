@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="zh" data-lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>想转行？ · 叶骐铭 Yap Chee Meng</title>
+<meta name="description" content="想转行做寿险规划师？先看清楚适合谁、头90天做什么、每星期怎样辅导。Thinking of a career change? Nak tukar kerja?">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+SC:wght@400;500;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* Same colours, fonts and shapes as the home page of ycmhub.com.my */
+:root{--red:#D71920;--gold:#C8973A;--ink:#1A1A1A;--mute:#5c5c5c;--paper:#fff;--wash:#f5f3f0;--line:#e4e0da;
+--f-display:"Montserrat","Noto Sans SC",system-ui,sans-serif;--f-body:"Open Sans","Noto Sans SC",system-ui,sans-serif;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.7}
+html[data-lang="zh"] :is(.en,.ms),html[data-lang="en"] :is(.zh,.ms),html[data-lang="ms"] :is(.zh,.en){display:none}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:var(--f-display);line-height:1.3;text-wrap:balance;margin:0}
+h2{font-size:clamp(1.5rem,3.2vw,2.1rem);font-weight:700}
+h3{font-size:1.1rem;font-weight:700}
+p{margin:0 0 1em;max-width:65ch}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.nav{position:sticky;top:0;z-index:5;background:var(--ink);color:#fff}
+.nav .wrap{display:flex;align-items:center;gap:16px;min-height:56px}
+.brand{font-family:var(--f-display);font-weight:700;text-decoration:none;display:flex;align-items:center;gap:10px}
+.brand img{height:40px;width:auto;display:block}
+.lang{display:flex;flex:none;white-space:nowrap;margin-left:auto;border:1px solid #555;border-radius:4px;overflow:hidden}
+.lang button{background:transparent;color:#fff;border:0;padding:8px 12px;font:600 .8rem var(--f-body);cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--gold);color:var(--ink)}
+.hero{background:var(--ink);color:#fff;padding:56px 0 64px;border-bottom:6px solid var(--red)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:40px;align-items:center}
+.hero h1{font-size:clamp(1.9rem,4.6vw,3rem);font-weight:800}
+.hero p{font-size:1.12rem;color:#e8e4de;margin:18px 0}
+.hero .note{font-size:.95rem;color:#cfcac2;margin:20px 0 0}
+.portrait{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:center top;border:3px solid var(--gold);border-radius:14px;display:block}
+.btn{display:inline-block;padding:13px 24px;border-radius:999px;font:700 1rem var(--f-display);text-decoration:none;background:var(--red);color:#fff}
+.btn:hover{background:#b8141a}
+section{padding:60px 0}
+section.alt{background:var(--wash)}
+.lead{color:var(--mute);margin-top:12px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:28px}
+.card{border:1px solid var(--line);background:var(--paper);padding:24px;border-radius:12px}
+.card ul{margin:12px 0 0;padding-left:1.1em}
+.card li{margin-bottom:8px}
+.steps{margin:28px 0 0;padding:0;list-style:none;counter-reset:s;display:grid;grid-template-columns:1fr 1fr;gap:24px 40px}
+.steps li{counter-increment:s;position:relative;padding-left:52px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:-6px;font:800 2.1rem var(--f-display);color:var(--gold)}
+.steps p,.month p{margin:6px 0 0;color:var(--mute)}
+.months{margin-top:24px;border-top:1px solid var(--line)}
+.month{display:grid;grid-template-columns:130px 1fr;gap:20px;padding:22px 0;border-bottom:1px solid var(--line)}
+.month>b{font:800 1.15rem var(--f-display);color:var(--red)}
+.photo{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:14px;display:block}
+.coach{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px;align-items:center}
+.stories{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px;margin-top:24px}
+.stories h4{font:700 .98rem var(--f-display);margin:16px 0 4px}
+.stories p{margin:0}
+.stories .was{color:var(--mute)}
+[hidden]{display:none!important}
+#stories[hidden]+section.alt{background:var(--paper)}
+details{border-bottom:1px solid var(--line);padding:16px 0}
+summary{font:700 1.05rem var(--f-display);cursor:pointer}
+details p{margin:10px 0 0;color:var(--mute)}
+.end{background:var(--ink);color:#fff}
+.end p{color:#d6d1ca;margin:14px 0 22px}
+.end .small{font-size:.88rem;margin:22px 0 0}
+footer{background:#0f0f0f;color:#aaa59e;font-size:.8rem;padding:24px 0}
+footer p{max-width:none;margin:0 0 6px}
+/* Yellow = not confirmed yet. Replace each one before publishing. */
+.gap{background:#ffe45c;color:#1a1a1a;padding:1px 6px;border-radius:3px}
+@media (max-width:820px){
+.hero .wrap,.two,.steps,.coach{grid-template-columns:minmax(0,1fr)}
+.portrait{max-width:240px}
+.month{grid-template-columns:1fr;gap:4px}
+.lang button{padding:8px 10px}
+.brand span{font-size:.9rem;line-height:1.25}
+}
+</style>
+</head>
+<body>
+<header class="nav"><div class="wrap">
+<a class="brand" href="./"><img src="https://ycmhub.com.my/img/logo-gold.png" alt="WWS YP Agency" height="40"><span><span class="zh">叶骐铭</span><span class="en">Yap Chee Meng</span><span class="ms">CM Yap</span></span></a>
+<div class="lang" role="group" aria-label="Language">
+<button type="button" data-set="zh">中文</button><button type="button" data-set="en">EN</button><button type="button" data-set="ms">BM</button>
+</div></div></header>
+
+<main>
+<div class="hero"><div class="wrap">
+<div>
+<h1><span class="zh">想转行？先看清楚这份工作，再决定。</span><span class="en">Thinking of a career change? See what this job is really like first.</span><span class="ms">Nak tukar kerja? Tengok dulu kerja ini sebenarnya macam mana.</span></h1>
+<p><span class="zh">我是叶骐铭，大家叫我铭叔，1993年入行。我在关丹和吉隆坡带团队，2027年想找几个人一起做寿险规划师。你以前做什么都没关系。</span><span class="en">I am Yap Chee Meng, and I have been in insurance since 1993. I lead a team in Kuantan and KL, and in 2027 I am looking for a few people to join us as Life Planners. It does not matter what job you did before.</span><span class="ms">Saya CM Yap, dalam insurans sejak 1993. Saya ada team di Kuantan dan KL, dan tahun 2027 saya nak cari beberapa orang untuk jadi Life Planner bersama kami. Dulu kerja apa pun tak kisah.</span></p>
+<a class="btn  zh" href="https://wa.me/60129818263?text=%E4%BD%A0%E5%A5%BD%E9%93%AD%E5%8F%94%EF%BC%8C%E6%88%91%E5%9C%A8%E7%BD%91%E7%AB%99%E7%9C%8B%E5%88%B0%E3%80%8C%E8%BD%AC%E8%A1%8C%E3%80%8D%E8%BF%99%E4%B8%80%E9%A1%B5%EF%BC%8C%E6%83%B3%E8%81%8A%E4%B8%80%E8%81%8A%E3%80%82%E6%88%91%E7%8E%B0%E5%9C%A8%E5%81%9A%EF%BC%9A" target="_blank" rel="noopener">WhatsApp 我「转行」</a>
+<a class="btn  en" href="https://wa.me/60129818263?text=Hi%20Yap%2C%20I%20read%20your%20CAREER%20page%20and%20would%20like%20to%20talk.%20I%20now%20work%20as%3A%20" target="_blank" rel="noopener">WhatsApp me CAREER</a>
+<a class="btn  ms" href="https://wa.me/60129818263?text=Hai%20CM%20Yap%2C%20saya%20baca%20halaman%20KERJAYA%20dan%20nak%20sembang.%20Sekarang%20saya%20kerja%3A%20" target="_blank" rel="noopener">WhatsApp saya KERJAYA</a>
+<p class="note"><span class="zh">先讲明白：收入以佣金为主，看个人努力，没有保证。</span><span class="en">I will say this first: income is mainly commission. It depends on your own work and is not guaranteed.</span><span class="ms">Saya cakap siap-siap: pendapatan kebanyakannya komisen, ikut usaha sendiri dan tidak dijamin.</span></p>
+</div>
+<img class="portrait" src="https://ycmhub.com.my/img/yap-portrait.jpg" alt="叶骐铭 Yap Chee Meng" width="900" height="1125">
+</div></div>
+
+<section><div class="wrap">
+<h2><span class="zh">你适合吗？</span><span class="en">Is this for you?</span><span class="ms">Sesuai ke dengan anda?</span></h2>
+<div class="two">
+<div class="card"><h3><span class="zh">这样的人，我想认识</span><span class="en">I would like to meet you if</span><span class="ms">Saya nak kenal anda kalau</span></h3><ul>
+<li><span class="zh">讲过的话会做到。答应客户几点到，就几点到。</span><span class="en">You keep your word. If you tell a client 3pm, you are there at 3pm.</span><span class="ms">Anda pegang janji. Cakap pukul 3, pukul 3 dah sampai.</span></li>
+<li><span class="zh">肯从头学，也愿意坐下来读书考试。</span><span class="en">You are willing to start from zero, and to sit down and study for an exam.</span><span class="ms">Anda sanggup belajar dari kosong, dan sanggup duduk baca buku untuk exam.</span></li>
+<li><span class="zh">今天被人拒绝，明天还会再打电话。</span><span class="en">Someone says no today, and you still pick up the phone tomorrow.</span><span class="ms">Hari ini orang tolak, esok anda masih telefon orang lain.</span></li>
+<li><span class="zh">家里有几个月的开销准备。收入有高有低，你撑得住。</span><span class="en">You have a few months of expenses set aside, so you can live with income that goes up and down.</span><span class="ms">Anda ada simpanan untuk belanja beberapa bulan, jadi pendapatan naik turun pun masih boleh tahan.</span></li>
+</ul></div>
+<div class="card"><h3><span class="zh">这样的话，我会劝你不要来</span><span class="en">I would ask you not to join if</span><span class="ms">Saya nasihat jangan join kalau</span></h3><ul>
+<li><span class="zh">每个月一定要拿固定薪水。我们这里没有。</span><span class="en">You need a fixed salary every month. We do not have that.</span><span class="ms">Anda mesti ada gaji tetap tiap bulan. Di sini memang tak ada.</span></li>
+<li><span class="zh">不想见人。这份工作大部分时间都在跟人谈。</span><span class="en">You do not want to meet people. Most of this job is talking to people.</span><span class="ms">Anda tak suka jumpa orang. Kerja ini kebanyakannya bercakap dengan orang.</span></li>
+<li><span class="zh">想赚快钱。</span><span class="en">You are looking for quick money.</span><span class="ms">Anda nak duit cepat.</span></li>
+</ul></div>
+</div></div></section>
+
+<section class="alt"><div class="wrap">
+<h2><span class="zh">开始之前，要走这四步</span><span class="en">Four steps before you start</span><span class="ms">Empat langkah sebelum mula</span></h2>
+<ol class="steps">
+<li><h3><span class="zh">先聊15分钟</span><span class="en">A 15 minute chat</span><span class="ms">Sembang 15 minit</span></h3><p><span class="zh">你告诉我现在做什么、为什么想换。我告诉你这份工作平时怎么做。</span><span class="en">You tell me what you do now and why you want a change. I tell you what the work is like.</span><span class="ms">Anda cerita sekarang kerja apa dan kenapa nak tukar. Saya cerita kerja ini macam mana.</span></p></li>
+<li><h3><span class="zh">性格测试和面谈</span><span class="en">Profile test and interview</span><span class="ms">Ujian profil dan temu duga</span></h3><p><span class="zh">双方都想继续，才走这一步。</span><span class="en">We do this only if both of us want to go on.</span><span class="ms">Langkah ini hanya kalau kita berdua nak teruskan.</span></p></li>
+<li><h3><span class="zh">考试</span><span class="en">The exam</span><span class="ms">Peperiksaan</span></h3><p><span class="zh">还没有考过试，就不能开始做销售。寿险要考 PCE，投资联结保单还要考 CEILLI。做 Takaful 就考 TBE。</span><span class="en">You cannot start selling before you pass. Life insurance needs the PCE, and investment-linked plans also need CEILLI. For takaful, it is the TBE.</span><span class="ms">Selagi belum lulus, belum boleh mula menjual. Insurans hayat perlu PCE, dan pelan berkaitan pelaburan perlu CEILLI juga. Untuk takaful, exam TBE.</span></p></li>
+<li><h3><span class="zh">训练和注册</span><span class="en">Training and registration</span><span class="ms">Latihan dan pendaftaran</span></h3><p><span class="zh">上完新人课程，注册好了，头90天才开始算。</span><span class="en">You finish the new adviser course and get registered. Then the 90 days begin.</span><span class="ms">Habiskan kursus ejen baru dan siapkan pendaftaran. Lepas itu baru kira 90 hari.</span></p></li>
+</ol></div></section>
+
+<section><div class="wrap">
+<h2><span class="zh">头90天做什么</span><span class="en">What you do in the first 90 days</span><span class="ms">Apa yang anda buat dalam 90 hari pertama</span></h2>
+<p class="lead"><span class="zh">每天都有功课。这里写的是你要做的事，不是收入目标。</span><span class="en">There is work to do every day. This is a list of what you do, not an income target.</span><span class="ms">Setiap hari ada kerja. Ini senarai kerja yang anda buat, bukan sasaran pendapatan.</span></p>
+<div class="months">
+<div class="month"><b><span class="zh">第1个月</span><span class="en">Month 1</span><span class="ms">Bulan 1</span></b><div><h3><span class="zh">打基础</span><span class="en">Learn the basics</span><span class="ms">Bina asas</span></h3><p><span class="zh">先把认识的人写下来，学怎样开口约人。每天联络3个人，每个人大约5分钟，再记下谁可以跟进。</span><span class="en">Write down the people you know and learn how to ask for a meeting. Contact 3 people a day, about 5 minutes each, and note who to follow up.</span><span class="ms">Tulis dulu nama orang yang anda kenal, dan belajar cara ajak orang berjumpa. Setiap hari hubungi 3 orang, lebih kurang 5 minit seorang, lepas itu catat siapa yang perlu follow up.</span></p></div></div>
+<div class="month"><b><span class="zh">第2个月</span><span class="en">Month 2</span><span class="ms">Bulan 2</span></b><div><h3><span class="zh">改进</span><span class="en">Get better at it</span><span class="ms">Perbaiki cara</span></h3><p><span class="zh">翻开第1个月的记录，看你卡在哪里。约不到人，就练开口。见了面讲不清楚，就练讲解。</span><span class="en">We open your month 1 record and see where you got stuck. If people will not meet you, we practise the call. If the meeting goes badly, we practise explaining.</span><span class="ms">Kita buka rekod bulan pertama dan tengok di mana anda tersangkut. Kalau susah nak dapat temu janji, kita latih cara telefon. Kalau masa berjumpa tak lancar, kita latih cara terangkan.</span></p></div></div>
+<div class="month"><b><span class="zh">第3个月</span><span class="en">Month 3</span><span class="ms">Bulan 3</span></b><div><h3><span class="zh">学做转介绍</span><span class="en">Learn to ask for referrals</span><span class="ms">Belajar minta rujukan</span></h3><p><span class="zh">客户觉得你服务得好，你要学会请他介绍朋友。月底我们坐下来看这90天，再定下一步。</span><span class="en">When a client is happy with your service, you learn to ask for an introduction. At the end we sit down, look at the 90 days and decide what comes next.</span><span class="ms">Bila client puas hati dengan servis anda, anda belajar minta dia kenalkan kawan. Hujung bulan kita duduk sama-sama, tengok 90 hari itu dan rancang langkah seterusnya.</span></p></div></div>
+</div></div></section>
+
+<section class="alt"><div class="wrap coach">
+<div>
+<h2><span class="zh">每个星期，我们坐下来看一次</span><span class="en">We sit down together every week</span><span class="ms">Setiap minggu kita duduk bersama</span></h2>
+<p class="lead"><span class="zh">先看数字：这个星期联络了几个人，见了几个。再谈你卡在哪里，当场练习。</span><span class="en">We start with the numbers: how many people you contacted and how many you met. Then we talk about where you got stuck, and practise it there and then.</span><span class="ms">Mula dengan nombor: minggu ini berapa orang dihubungi, berapa orang dijumpa. Lepas itu kita bincang di mana anda tersangkut, dan terus berlatih.</span></p>
+<p><span class="zh">每个星期一早上9点，全队先开会一个小时。10点开始一对一辅导，每人大约半小时，到下午1点结束。请带你那个星期的活动记录来。</span><span class="en">Every Monday at 9am the whole team meets for one hour. From 10am it is one to one, about half an hour each, until 1pm. You bring your activity record for the week.</span><span class="ms">Setiap Isnin pukul 9 pagi, satu team bermesyuarat selama sejam. Mulai pukul 10, coaching seorang demi seorang, lebih kurang setengah jam setiap orang, sampai pukul 1 tengah hari. Bawa rekod aktiviti anda untuk minggu itu.</span></p>
+<p><span class="zh">加入任何团队之前，都可以问带你的人：谁来教我？一个星期几个小时？会不会陪我见客户？也欢迎你这样问我。</span><span class="en">Before you join any team, ask the leader who will train you, for how many hours a week, and whether they will go with you to meet clients. Please ask me the same.</span><span class="ms">Sebelum join mana-mana team, tanya ketua itu: siapa yang akan ajar saya, berapa jam seminggu, dan nak temankan saya jumpa client tak? Tanya saya soalan yang sama pun boleh.</span></p>
+</div>
+<img class="photo" src="https://ycmhub.com.my/img/team-gathering.jpg" alt="WWS YP Agency team" width="1400" height="933" loading="lazy">
+</div></section>
+
+<!-- TEAM STORIES. The whole section stays off the page until a story is ready.
+     1. Fill in story 1 and delete the word hidden from id="story-1".
+     2. Delete the word hidden from id="stories".
+     3. For a second story, do the same with id="story-2".
+     Get the adviser's written consent first. No income figures. -->
+<section id="stories" hidden><div class="wrap">
+<h2><span class="zh">听队友自己讲</span><span class="en">Hear from the team</span><span class="ms">Dengar cerita ahli team</span></h2>
+<div class="stories">
+<div class="card" id="story-1" hidden>
+<h3><span class="zh"><mark class="gap">[名字]</mark></span><span class="en"><mark class="gap">[NAME]</mark></span><span class="ms"><mark class="gap">[NAMA]</mark></span></h3>
+<p class="was"><span class="zh">以前做：<mark class="gap">[以前的工作]</mark></span><span class="en">Before this: <mark class="gap">[PREVIOUS JOB]</mark></span><span class="ms">Kerja dulu: <mark class="gap">[KERJA DULU]</mark></span></p>
+<h4><span class="zh">为什么转行？</span><span class="en">Why did you change jobs?</span><span class="ms">Kenapa tukar kerja?</span></h4><p><span class="zh"><mark class="gap">[待填]</mark></span><span class="en"><mark class="gap">[TO FILL]</mark></span><span class="ms"><mark class="gap">[PERLU ISI]</mark></span></p>
+<h4><span class="zh">头90天最难的是什么？</span><span class="en">What was hardest in the first 90 days?</span><span class="ms">Apa yang paling susah dalam 90 hari pertama?</span></h4><p><span class="zh"><mark class="gap">[待填]</mark></span><span class="en"><mark class="gap">[TO FILL]</mark></span><span class="ms"><mark class="gap">[PERLU ISI]</mark></span></p>
+<h4><span class="zh">现在平常的一天怎样过？</span><span class="en">What is a normal day like now?</span><span class="ms">Sekarang sehari kerja macam mana?</span></h4><p><span class="zh"><mark class="gap">[待填]</mark></span><span class="en"><mark class="gap">[TO FILL]</mark></span><span class="ms"><mark class="gap">[PERLU ISI]</mark></span></p>
+</div>
+<div class="card" id="story-2" hidden>
+<h3><span class="zh"><mark class="gap">[名字]</mark></span><span class="en"><mark class="gap">[NAME]</mark></span><span class="ms"><mark class="gap">[NAMA]</mark></span></h3>
+<p class="was"><span class="zh">以前做：<mark class="gap">[以前的工作]</mark></span><span class="en">Before this: <mark class="gap">[PREVIOUS JOB]</mark></span><span class="ms">Kerja dulu: <mark class="gap">[KERJA DULU]</mark></span></p>
+<h4><span class="zh">为什么转行？</span><span class="en">Why did you change jobs?</span><span class="ms">Kenapa tukar kerja?</span></h4><p><span class="zh"><mark class="gap">[待填]</mark></span><span class="en"><mark class="gap">[TO FILL]</mark></span><span class="ms"><mark class="gap">[PERLU ISI]</mark></span></p>
+<h4><span class="zh">头90天最难的是什么？</span><span class="en">What was hardest in the first 90 days?</span><span class="ms">Apa yang paling susah dalam 90 hari pertama?</span></h4><p><span class="zh"><mark class="gap">[待填]</mark></span><span class="en"><mark class="gap">[TO FILL]</mark></span><span class="ms"><mark class="gap">[PERLU ISI]</mark></span></p>
+<h4><span class="zh">现在平常的一天怎样过？</span><span class="en">What is a normal day like now?</span><span class="ms">Sekarang sehari kerja macam mana?</span></h4><p><span class="zh"><mark class="gap">[待填]</mark></span><span class="en"><mark class="gap">[TO FILL]</mark></span><span class="ms"><mark class="gap">[PERLU ISI]</mark></span></p>
+</div>
+</div></div></section>
+
+<section class="alt"><div class="wrap">
+<h2><span class="zh">大家常问的</span><span class="en">Questions people ask me</span><span class="ms">Soalan yang selalu ditanya</span></h2>
+<div style="margin-top:16px">
+<details><summary><span class="zh">没有经验可以吗？</span><span class="en">Can I join with no experience?</span><span class="ms">Tak ada pengalaman boleh ke?</span></summary><p><span class="zh">可以。没经验的从新人计划开始。有工作经验的，可能有另一条路，要看你的背景符不符合条件。</span><span class="en">Yes. People with no experience start on the new adviser programme. If you have working experience there may be another route, depending on whether you qualify.</span><span class="ms">Boleh. Yang tiada pengalaman mula dengan program ejen baru. Kalau dah ada pengalaman kerja, mungkin ada laluan lain, bergantung pada syarat kelayakan.</span></p></details>
+<details><summary><span class="zh">要什么学历？</span><span class="en">What qualifications do I need?</span><span class="ms">Perlu kelulusan apa?</span></summary><p><span class="zh">SPM 至少5科及格，包括国文。如果你拿的是别的文凭，先把资料告诉我，我帮你问。</span><span class="en">At least 5 SPM passes, including Bahasa Malaysia. If you hold a different certificate, tell me what it is and I will check for you.</span><span class="ms">Sekurang-kurangnya lulus 5 subjek SPM, termasuk Bahasa Melayu. Kalau anda ada sijil lain, beritahu saya, nanti saya tolong semak.</span></p></details>
+<details><summary><span class="zh">收入怎样算？</span><span class="en">How am I paid?</span><span class="ms">Macam mana dibayar?</span></summary><p><span class="zh">以佣金为主，看个人努力，没有保证。有些月份可能很少，所以我会先问你家里的开销准备好了没有。细节见面时讲。</span><span class="en">Mainly by commission. It depends on your own work and is not guaranteed. Some months can be low, so I will ask whether your household expenses are covered first. We go through the details face to face.</span><span class="ms">Kebanyakannya komisen, ikut usaha sendiri dan tidak dijamin. Ada bulan mungkin sikit, sebab itu saya akan tanya dulu belanja rumah dah cukup ke belum. Butiran lain kita bincang masa berjumpa.</span></p></details>
+<details><summary><span class="zh">我要先辞职吗？</span><span class="en">Must I resign first?</span><span class="ms">Perlu berhenti kerja dulu?</span></summary><p><span class="zh">先不要急着辞。我们先聊，你也看看现在的雇佣合约准不准你做别的工作，再把家里的开销算一算。</span><span class="en">Do not rush to resign. Talk to me first. Check whether your current contract allows other work, and work out your household expenses.</span><span class="ms">Jangan berhenti dulu. Kita sembang dulu. Semak kontrak kerja sekarang, boleh buat kerja lain atau tidak, dan kira belanja rumah.</span></p></details>
+<details><summary><span class="zh">我想做 Takaful 代理，可以加入吗？</span><span class="en">Can I join as a takaful agent?</span><span class="ms">Saya nak jadi ejen takaful. Boleh join?</span></summary><p><span class="zh">可以，我也招 Takaful 代理。要考的是 Takaful Basic Examination（TBE），和寿险的考试不同。WhatsApp 我的时候，写明你想做 Takaful。</span><span class="en">Yes, I recruit takaful agents too. You sit the Takaful Basic Examination (TBE), which is different from the life insurance exam. When you WhatsApp me, tell me you want to do takaful.</span><span class="ms">Boleh, saya memang ambil ejen takaful juga. Anda perlu lulus Takaful Basic Examination (TBE), lain daripada exam insurans hayat. Masa WhatsApp saya, beritahu anda nak buat takaful.</span></p></details>
+<details><summary><span class="zh">聊了就要加入吗？</span><span class="en">If we talk, must I join?</span><span class="ms">Kalau dah sembang, wajib join ke?</span></summary><p><span class="zh">不用。你可以带另一半或朋友一起来听，回家慢慢想。</span><span class="en">No. Bring your husband, wife or a friend to listen, then go home and think about it.</span><span class="ms">Tak. Bawa suami, isteri atau kawan untuk dengar sama, lepas itu balik dan fikir dulu.</span></p></details>
+</div></div></section>
+
+<section class="end"><div class="wrap">
+<h2><span class="zh">想聊的话，先抽15分钟</span><span class="en">If you want to talk, 15 minutes is enough to start</span><span class="ms">Kalau nak sembang, 15 minit dulu pun cukup</span></h2>
+<p><span class="zh">按下面的按钮，告诉我你现在做什么。是我自己回复你。</span><span class="en">Press the button and tell me what you do now. I will reply to you myself.</span><span class="ms">Tekan butang di bawah dan beritahu saya sekarang anda kerja apa. Saya sendiri yang akan balas.</span></p>
+<a class="btn  zh" href="https://wa.me/60129818263?text=%E4%BD%A0%E5%A5%BD%E9%93%AD%E5%8F%94%EF%BC%8C%E6%88%91%E5%9C%A8%E7%BD%91%E7%AB%99%E7%9C%8B%E5%88%B0%E3%80%8C%E8%BD%AC%E8%A1%8C%E3%80%8D%E8%BF%99%E4%B8%80%E9%A1%B5%EF%BC%8C%E6%83%B3%E8%81%8A%E4%B8%80%E8%81%8A%E3%80%82%E6%88%91%E7%8E%B0%E5%9C%A8%E5%81%9A%EF%BC%9A" target="_blank" rel="noopener">WhatsApp 我「转行」</a>
+<a class="btn  en" href="https://wa.me/60129818263?text=Hi%20Yap%2C%20I%20read%20your%20CAREER%20page%20and%20would%20like%20to%20talk.%20I%20now%20work%20as%3A%20" target="_blank" rel="noopener">WhatsApp me CAREER</a>
+<a class="btn  ms" href="https://wa.me/60129818263?text=Hai%20CM%20Yap%2C%20saya%20baca%20halaman%20KERJAYA%20dan%20nak%20sembang.%20Sekarang%20saya%20kerja%3A%20" target="_blank" rel="noopener">WhatsApp saya KERJAYA</a>
+<p class="small"><span class="zh">办公室</span><span class="en">Office</span><span class="ms">Pejabat</span>: <a href="https://www.google.com/maps/search/?api=1&amp;query=3.819500,103.327309" target="_blank" rel="noopener">Level 12, Menara Zenith, Jalan Putra Square 6, Putra Square, 25000 Kuantan, Pahang</a><br><span class="zh">过来之前，先 WhatsApp 我约时间。</span><span class="en">Please WhatsApp me for a time before you come.</span><span class="ms">WhatsApp saya dulu untuk tetapkan masa sebelum datang.</span></p>
+<p class="small"><span class="zh">你发来的资料，只用来联系你谈这份工作。想删除，随时告诉我。IC号码和健康资料先不用发。</span><span class="en">I use what you send only to contact you about this work. Tell me any time if you want it deleted. Please do not send your IC number or health details.</span><span class="ms">Maklumat yang anda hantar hanya untuk hubungi anda pasal kerja ini. Nak saya padam, beritahu saja bila-bila masa. Nombor IC dan maklumat kesihatan tak perlu hantar.</span></p>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+<p><span class="zh">叶骐铭，寿险规划师，District Manager。Agent code：39650。持有寿险、普通保险、Takaful 和 PRS 执照。1993年8月入行。</span><span class="en">Yap Chee Meng, Life Planner and District Manager. Agent code: 39650. Licensed for life insurance, general insurance, takaful and PRS. In the industry since August 1993.</span><span class="ms">Yap Chee Meng, Life Planner dan District Manager. Kod ejen: 39650. Berlesen untuk insurans hayat, insurans am, takaful dan PRS. Dalam industri sejak Ogos 1993.</span></p>
+<p><span class="zh">以上为一般资讯。加入须符合公司条件并通过考试。收入因人而异，没有保证。</span><span class="en">General information only. Joining is subject to the company's requirements and passing the exam. Income varies from person to person and is not guaranteed.</span><span class="ms">Maklumat umum sahaja. Penyertaan tertakluk pada syarat syarikat dan lulus peperiksaan. Pendapatan berbeza bagi setiap orang dan tidak dijamin.</span></p>
+<p>© 2027 叶骐铭 Yap Chee Meng · The WWS Advisory · AIA Bhd</p>
+</div></footer>
+
+<script>
+(function(){
+  // Open in a set language with career.html?lang=zh, ?lang=en or ?lang=ms
+  var root=document.documentElement, ok=['zh','en','ms'];
+  var titles={zh:'想转行？ · 叶骐铭 Yap Chee Meng',en:'Career change · Yap Chee Meng',ms:'Tukar kerjaya · CM Yap'};
+  function set(l){
+    root.dataset.lang=l; root.lang=l; document.title=titles[l];
+    document.querySelectorAll('[data-set]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.set===l))});
+  }
+  document.querySelectorAll('[data-set]').forEach(function(b){b.addEventListener('click',function(){set(b.dataset.set)})});
+  var q=new URLSearchParams(location.search).get('lang');
+  set(ok.indexOf(q)>-1?q:'zh');
+})();
+</script>
+</body>
+</html>
