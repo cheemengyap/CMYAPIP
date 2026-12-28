@@ -1,7 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://ycmhub.com.my/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://ycmhub.com.my/en/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://ycmhub.com.my/ms/</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://ycmhub.com.my/career.html</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://ycmhub.com.my/en/career.html</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://ycmhub.com.my/ms/career.html</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://ycmhub.com.my/leadership.html</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://ycmhub.com.my/en/leadership.html</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://ycmhub.com.my/ms/leadership.html</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://ycmhub.com.my/outlook.html</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://ycmhub.com.my/en/outlook.html</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://ycmhub.com.my/ms/outlook.html</loc><lastmod>2026-12-28</lastmod></url>
 </urlset>
